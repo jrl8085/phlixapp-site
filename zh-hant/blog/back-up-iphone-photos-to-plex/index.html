@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如何把 iPhone 照片備份到你的 Plex 伺服器 | Phlix Blog</title>
+    <meta name="description" content="用 Phlix 的相機上傳（測試版），透過家中的 Wi-Fi 把 iPhone 照片備份到你自己的 Plex 伺服器。本文說明所需條件、設定、配對和隱私。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/zh-hant/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/back-up-iphone-photos-to-plex/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/zh-hant/blog/back-up-iphone-photos-to-plex/">
+    <meta property="og:title" content="如何把 iPhone 照片自動備份到你的 Plex 伺服器">
+    <meta property="og:description" content="用 Phlix 的相機上傳（測試版），透過家中的 Wi-Fi 把 iPhone 照片備份到你自己的 Plex 伺服器。本文說明所需條件、設定、配對和隱私。">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="相機上傳（測試版）：把 iPhone 照片備份到你自己的 Plex 伺服器">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="如何把 iPhone 照片自動備份到你的 Plex 伺服器">
+    <meta name="twitter:description" content="用 Phlix 的相機上傳（測試版），透過家中的 Wi-Fi 把 iPhone 照片備份到你自己的 Plex 伺服器。本文說明所需條件、設定、配對和隱私。">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="相機上傳（測試版）：把 iPhone 照片備份到你自己的 Plex 伺服器">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"如何把 iPhone 照片自動備份到你的 Plex 伺服器","description":"用 Phlix 的相機上傳（測試版），透過家中的 Wi-Fi 把 iPhone 照片備份到你自己的 Plex 伺服器。本文說明所需條件、設定、配對和隱私。","inLanguage":"zh-Hant","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/zh-hant/blog/back-up-iphone-photos-to-plex/","isBasedOn":"https://phlixapp.com/blog/back-up-iphone-photos-to-plex/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"如何把 iPhone 照片備份到你的 Plex 伺服器","item":"https://phlixapp.com/zh-hant/blog/back-up-iphone-photos-to-plex/"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"Phlix 中的相機上傳和 Plex 以前的相機上傳是同一個功能嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。Plex 在 2021 年終止了自己的相機上傳功能，之後再也沒有恢復。Phlix 的相機上傳是一項單獨的功能，屬於一款可搭配 Plex Media Server 使用的獨立 App。"}},{"@type":"Question","name":"不在家時能使用相機上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不能。它只透過家中的 Wi-Fi 上傳，絕不使用行動網路。你不在家時拍的照片，會在你回家後複製到你的伺服器。"}},{"@type":"Question","name":"相機上傳會刪除我 iPhone 上的照片嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。它只做複製。你 iPhone 或 iPad 上的任何內容都絕不會被刪除或變更。"}},{"@type":"Question","name":"相機上傳需要多少費用？","acceptedAnswer":{"@type":"Answer","text":"輔助程式是免費的。在 App 中，前 100 次上傳免費，其餘的由 Phlix Pro 上傳。"}}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main" lang="en"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/zh-hant/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">首頁</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; 如何把 iPhone 照片備份到你的 Plex 伺服器</div>
+        <div class="langs" role="navigation" aria-label="本文的其他語言版本"><span class="langs-label">本文的其他語言版本：</span> <a href="/blog/back-up-iphone-photos-to-plex/" hreflang="en" lang="en">English</a> <a href="/de/blog/back-up-iphone-photos-to-plex/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/back-up-iphone-photos-to-plex/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/back-up-iphone-photos-to-plex/" hreflang="es" lang="es">Español</a> <a href="/it/blog/back-up-iphone-photos-to-plex/" hreflang="it" lang="it">Italiano</a> <a href="/pt-br/blog/back-up-iphone-photos-to-plex/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/nl/blog/back-up-iphone-photos-to-plex/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/back-up-iphone-photos-to-plex/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/back-up-iphone-photos-to-plex/" hreflang="da" lang="da">Dansk</a> <a href="/nb/blog/back-up-iphone-photos-to-plex/" hreflang="nb" lang="nb">Norsk bokmål</a> <a href="/fi/blog/back-up-iphone-photos-to-plex/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/blog/back-up-iphone-photos-to-plex/" hreflang="pl" lang="pl">Polski</a> <a href="/ja/blog/back-up-iphone-photos-to-plex/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/blog/back-up-iphone-photos-to-plex/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/back-up-iphone-photos-to-plex/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">照片</span>
+                <h1>如何把 iPhone 照片自動備份到你的 Plex 伺服器</h1>
+                <p class="subtitle">Plex 在 2021 年終止了自己的相機上傳功能。Phlix 中的相機上傳（測試版）是另一項單獨的功能：它透過家中的 Wi-Fi，把你 iPhone 或 iPad 上的照片和影片複製到你自己伺服器上的一個資料夾，而這個資料夾可以設在你的 Plex 照片圖庫之中。以下說明如何設定。</p>
+                <p class="meta">Jason Loomis &middot; <time datetime="2026-11-29">2026年11月29日</time> &middot; 閱讀約 7 分鐘</p>
+            </div>
+
+            <h2>所需條件</h2>
+
+            <p>你需要<strong>含有照片圖庫的 Plex Media Server</strong>，安裝在可以執行 Docker 的電腦或 NAS 上。你還需要一台<strong>執行 iOS 17 或以上版本的 iPhone 或 iPad</strong>，裝有 Phlix 1.0.21 或以上版本，而且要和伺服器連上同一個家用網路。</p>
+
+            <p>Phlix（在 App Store 上的名稱是 Phlix Photos）是一款可搭配 Plex Media Server 使用的獨立 App。它會依資料夾或在依日期排列的時間軸上，顯示你 Plex 照片圖庫中的照片和影片。</p>
+
+            <h2>在家中如何運作</h2>
+
+            <p>相機上傳由兩個部分組成。Phlix App 負責讀取你的相機膠卷。你伺服器上一個小巧的免費程式，也就是<strong>相機上傳輔助程式</strong>，負責接收照片，並將它們寫入你安裝時選擇的資料夾。如果這個資料夾位於你的 Plex 照片圖庫之中，Plex 就會像處理其他照片一樣，把這些照片掃描進圖庫。</p>
+
+            <p>如果伺服器屬於你的 Plex 帳號，照片送達後，Phlix 會請 Plex 進行掃描。在 Plex 中開啟「<em>Scan my library automatically</em>」（Plex 以英文顯示這個選項，意思是「自動掃描我的媒體庫」）也會有幫助。</p>
+
+            <p>只有在家中的 Wi-Fi 上才會上傳，絕不會透過行動網路上傳。手機重新連上家用網路後，相機上傳會自動接著進行。Phlix 開啟時，新照片會馬上複製。Phlix 關閉時，每當 iOS 給它時間，它就會在背景短暫地複製一陣子。</p>
+
+            <h2>步驟 1：安裝輔助程式</h2>
+
+            <p>輔助程式是一個 Docker 容器，與 Plex Media Server 在同一台機器上執行。首先選好你的上傳資料夾，也就是手機照片要存入的地方。它必須位於你的 Plex 照片圖庫所包含的資料夾之內，否則 Plex 永遠不會顯示這些照片。接著用以下三種方式之一安裝輔助程式。</p>
+
+            <p><strong>A. 用一行指令安裝。</strong>在 Linux 或裝有 Docker Desktop 的 Mac 上，安裝程式會檢查 Docker、詢問你的上傳資料夾，然後啟動輔助程式。將以下指令貼到伺服器的終端機中：<code>curl -fsSL https://phlixapp.com/camera-upload/install.sh | sh</code></p>
+
+            <p><strong>B. 交給 AI 助理。</strong>檔案 SETUP-WITH-AI.md 包含為 AI 助理撰寫的完整說明。AI 助理在變更輔助程式自己資料夾以外的任何內容之前，都會先詢問你。這份說明也要求它絕不碰 Plex 本身，也絕不向網際網路開放任何東西。</p>
+
+            <p>如果你使用的 AI 助理能在伺服器上執行指令，例如 Claude Code、Codex、Gemini CLI 或 Cursor，請用 <code>curl -fsSLO https://phlixapp.com/camera-upload/SETUP-WITH-AI.md</code> 下載這個檔案。然後在同一個資料夾中啟動 AI 助理，並對它說「<em>請依照 SETUP-WITH-AI.md 操作</em>」。你也可以依照<a href="/zh-hant/camera-upload/">設定指南</a>的說明，為 Claude Code 新增一項設定技能。</p>
+
+            <p>如果使用 ChatGPT 或 Claude App 等聊天助理，把檔案交給它，並說「<em>請一步一步帶我完成這些操作</em>」。它會逐一告訴你要在伺服器上執行的每個指令。</p>
+
+            <p><strong>C. 使用 Docker Compose 手動安裝。</strong>設定指南中有每個步驟的說明。適用於 <a href="/camera-upload/#sys-desktop">Windows</a>、<a href="/camera-upload/#sys-unraid">Unraid</a>、<a href="/camera-upload/#sys-synology">Synology</a>、<a href="/camera-upload/#sys-truenas">TrueNAS SCALE</a> 和 <a href="/camera-upload/#sys-qnap">QNAP</a> 的步驟，請參閱英文版指南。</p>
+
+            <h2>步驟 2：配對你的 iPhone</h2>
+
+            <p>連上家中的 Wi-Fi 後，開啟 Phlix，前往「<strong>設定</strong>」›「<strong>相機上傳</strong>」。點一下「<strong>尋找輔助程式</strong>」，然後點一下「<strong>檢查我的網路</strong>」。找到輔助程式之前，不會開啟任何功能，也不會上傳任何內容。</p>
+
+            <p>當 Phlix 顯示「<strong>已找到輔助程式</strong>」時，為這台裝置的資料夾取個名稱，然後點一下「<strong>連線</strong>」。Plex 伺服器的擁有者不需要配對碼就能配對。家庭成員則需輸入輔助程式的配對碼。</p>
+
+            <p>如果檢查時找不到輔助程式，Phlix 1.0.22 或以上版本會說明原因，例如「區域網路」已關閉或輔助程式已停止，並告訴你該怎麼處理。Phlix 只會與 1.0.2 或以上版本的輔助程式配對。</p>
+
+            <h2>照片存放在哪裡</h2>
+
+            <p>在上傳資料夾中，每支手機或平板電腦都有自己的資料夾，裡面再依年份和月份分成資料夾。2026 年 11 月用 Anna's iPhone 拍攝的照片會這樣存放：<code>Camera Uploads/Anna's iPhone/2026/2026-11/IMG_1234.HEIC</code></p>
+
+            <p>檔案會保留原本的名稱和日期。兩支手機上的同一張照片只會儲存一次，而且任何內容都絕不會被覆寫。</p>
+
+            <h2>隱私</h2>
+
+            <p>你的照片經過加密，從手機直接傳到你的伺服器，一張都不會傳給 Phlix 或任何雲端服務。相機上傳只做複製：你手機上的任何內容都絕不會被刪除或變更。</p>
+
+            <p>輔助程式的原始碼公開在 GitHub 上。如<a href="/privacy/">隱私權政策（英文）</a>所說明，Phlix 確實會傳送匿名的使用資料，但絕不會傳送你的照片。</p>
+
+            <h2>需要了解的限制</h2>
+
+            <p>相機上傳是測試版功能，因此無可取代的內容，請自己另外保留一份備份。如果遇到問題，請在 Phlix 的「<strong>設定</strong>」中點一下「<strong>傳送意見回饋</strong>」，你的意見會直接送到開發者手上。</p>
+
+            <p>上傳需要家中的 Wi-Fi。Phlix 關閉時，App 什麼時候能執行由 iOS 決定，所以上傳會一陣一陣地進行。第一次大量備份時，讓 Phlix 保持開啟會比較快完成。Phlix 可在執行 iOS 17 或以上版本的 iPhone 和 iPad 上使用。目前只支援 iOS。</p>
+
+            <h2>常見問題</h2>
+
+            <h3>Phlix 中的相機上傳和 Plex 以前的相機上傳是同一個功能嗎？</h3>
+
+            <p>不是。Plex 在 2021 年終止了自己的相機上傳功能，之後再也沒有恢復。Phlix 的相機上傳是一項單獨的功能，屬於一款可搭配 Plex Media Server 使用的獨立 App。</p>
+
+            <h3>不在家時能使用相機上傳嗎？</h3>
+
+            <p>不能。它只透過家中的 Wi-Fi 上傳，絕不使用行動網路。你不在家時拍的照片，會在你回家後複製到你的伺服器。</p>
+
+            <h3>相機上傳會刪除我 iPhone 上的照片嗎？</h3>
+
+            <p>不會。它只做複製。你 iPhone 或 iPad 上的任何內容都絕不會被刪除或變更。</p>
+
+            <h3>相機上傳需要多少費用？</h3>
+
+            <p>輔助程式是免費的。在 App 中，前 100 次上傳免費，其餘的由 Phlix Pro 上傳。</p>
+
+            <div class="cta-box">
+                <h3>設定相機上傳</h3>
+                <p>設定指南中有每個步驟的說明，遇到問題時也能在那裡找到協助。App Store 版的 Phlix 已經包含相機上傳。如果想在新版本上架 App Store 之前先試用，請報名參加 TestFlight 測試。第一批測試人數會控制得比較少，好讓開發者跟得上回饋，而且參加測試完全免費。</p>
+                <a href="/zh-hant/camera-upload/" class="btn" style="margin:4px">閱讀設定指南</a>
+                <a href="/beta/" class="btn" style="margin:4px">報名成為測試人員（英文）</a>
+                <p class="sub">iPhone 和 iPad &middot; iOS 17 或以上版本。相機上傳需要 Phlix 1.0.21 或以上版本。</p>
+            </div>
+
+            <h2>相關文章</h2>
+            <div class="related-grid">
+                <a href="/zh-hant/blog/why-i-built-camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">照片</span><h3>我為什麼在 Phlix 裡做了相機上傳</h3><p>自從 Plex 在 2021 年終止了自己的相機上傳，我就一直想再用上類似的功能，於是把它做進了 Phlix。本文介紹它在家中 Wi-Fi 上如何運作，以及測試版的現況。</p></a>
+                <a href="/zh-hant/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">照片</span><h3>相機上傳（測試版）：把 iPhone 照片備份到你自己的 Plex 伺服器</h3><p>Phlix 中的相機上傳（測試版）會透過家中的 Wi-Fi，把你 iPhone 上的照片備份到你自己的 Plex 伺服器。本頁說明你需要準備什麼、安裝步驟、如何配對，以及隱私保護。</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer lang="en">
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/zh-hant/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

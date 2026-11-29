@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derfor bygde jeg Kameraopplasting inn i Phlix | Phlix Blog</title>
+    <meta name="description" content="Plex avviklet sin kameraopplasting i 2021. Jeg savnet den, så jeg bygde en egen i Phlix. Slik virker den på Wi-Fi hjemme, og dette kan du vente deg av betaen.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <meta property="og:title" content="Derfor bygde jeg Kameraopplasting inn i Phlix">
+    <meta property="og:description" content="Plex avviklet sin kameraopplasting i 2021. Jeg savnet den, så jeg bygde en egen i Phlix. Slik virker den på Wi-Fi hjemme, og dette kan du vente deg av betaen.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="nb_NO">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kameraopplasting (beta): sikkerhetskopier iPhone-bildene til din egen Plex-server">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Derfor bygde jeg Kameraopplasting inn i Phlix">
+    <meta name="twitter:description" content="Plex avviklet sin kameraopplasting i 2021. Jeg savnet den, så jeg bygde en egen i Phlix. Slik virker den på Wi-Fi hjemme, og dette kan du vente deg av betaen.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="Kameraopplasting (beta): sikkerhetskopier iPhone-bildene til din egen Plex-server">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Derfor bygde jeg Kameraopplasting inn i Phlix","description":"Plex avviklet sin kameraopplasting i 2021. Jeg savnet den, så jeg bygde en egen i Phlix. Slik virker den på Wi-Fi hjemme, og dette kan du vente deg av betaen.","inLanguage":"nb","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/nb/blog/why-i-built-camera-upload/","isBasedOn":"https://phlixapp.com/blog/why-i-built-camera-upload/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hjem","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Derfor bygde jeg Kameraopplasting inn i Phlix","item":"https://phlixapp.com/nb/blog/why-i-built-camera-upload/"}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main" lang="en"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/nb/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">Hjem</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Derfor bygde jeg Kameraopplasting inn i Phlix</div>
+        <div class="langs" role="navigation" aria-label="Innlegget på andre språk"><span class="langs-label">Innlegget på andre språk:</span> <a href="/blog/why-i-built-camera-upload/" hreflang="en" lang="en">English</a> <a href="/de/blog/why-i-built-camera-upload/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/why-i-built-camera-upload/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/why-i-built-camera-upload/" hreflang="es" lang="es">Español</a> <a href="/it/blog/why-i-built-camera-upload/" hreflang="it" lang="it">Italiano</a> <a href="/pt-br/blog/why-i-built-camera-upload/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/nl/blog/why-i-built-camera-upload/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/why-i-built-camera-upload/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/why-i-built-camera-upload/" hreflang="da" lang="da">Dansk</a> <a href="/fi/blog/why-i-built-camera-upload/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/blog/why-i-built-camera-upload/" hreflang="pl" lang="pl">Polski</a> <a href="/ja/blog/why-i-built-camera-upload/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/blog/why-i-built-camera-upload/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/why-i-built-camera-upload/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/blog/why-i-built-camera-upload/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">Bilder</span>
+                <h1>Derfor bygde jeg Kameraopplasting inn i Phlix</h1>
+                <p class="subtitle">Jeg har vært storbruker av Plex i mange år, og jeg hadde ønsket meg kameraopplasting tilbake helt siden Plex avviklet sin egen i 2021. Phlix er hjerteprosjektet mitt, og nå kopierer Kameraopplasting (beta) i Phlix bildene fra telefonen min til min egen Plex-server. Her forteller jeg hvorfor jeg bygde funksjonen og hvordan den virker.</p>
+                <p class="meta">Jason Loomis &middot; <time datetime="2026-11-29">29. november 2026</time> &middot; 6 min lesetid</p>
+            </div>
+
+            <h2>Da Plex avviklet sin kameraopplasting</h2>
+
+            <p>Plex la til kameraopplasting i mobilappene sine i 2014. Funksjonen kopierte bildene på telefonen din til din egen Plex Media Server.</p>
+
+            <p>Den 18. mars 2021 kunngjorde Plex på forumet sitt at selskapet ville avslutte støtten for kameraopplasting, og at funksjonen etter planen skulle fjernes rundt 90 dager senere, i juni 2021. Bilder som allerede var lastet opp, ble ikke berørt. Plex forklarte at mange andre apper tilbød kameraopplasting, og at iOS og Android hadde innført nye formater, regler for bakgrunnsprosesser og personvernbegrensninger.</p>
+
+            <p>Funksjonen kom aldri tilbake. I august 2025 skrev en moderator på Plex' forum at den var blitt avviklet rundt fire år tidligere. Lenker til kildene finner du på <a href="/plex-camera-upload/">siden om Plex' kameraopplasting (engelsk)</a>.</p>
+
+            <p>iOS-reglene som Plex nevnte, gjelder også for Phlix, og Kameraopplasting fungerer innenfor dem. Likevel ville jeg at bildene fra telefonen min skulle havne i fotobiblioteket mitt i Plex av seg selv.</p>
+
+            <h2>Kameraopplasting i Phlix</h2>
+
+            <p>Phlix er en uavhengig app for iPhone og iPad som fungerer med Plex Media Server. Den viser bildene og videoene i fotobibliotekene dine i Plex, mappe for mappe eller på en tidslinje etter dato med en årsvelger. Den lagrer dem også i Bilder-appen og viser bildeserier.</p>
+
+            <p>Kameraopplasting går den andre veien, fra telefonen til serveren. Den kom som betafunksjon i Phlix 1.0.21 den 27. november 2026, og den fungerer på min egen server og telefon. Det er ikke Plex' gamle funksjon som kommer tilbake, og Plex er ikke involvert: Det er en separat funksjon i en uavhengig app.</p>
+
+            <h2>Slik fungerer det</h2>
+
+            <p>Kameraopplasting fungerer bare på Wi-Fi-nettverket hjemme, aldri over mobildata, så bilder fra en reise må vente til du kommer hjem. På hjemmenettverket ditt går bildene kryptert fra telefonen rett til serveren din. Ingen av dem går til Phlix eller til noen skytjeneste, så jeg ser dem aldri.</p>
+
+            <p>På serveren tar et lite hjelpeprogram imot bildene. Det er én Docker-container som kjører på samme maskin som Plex Media Server, og som lagrer bildene i mappen du valgte da du installerte det. Ligger den mappen i fotobiblioteket ditt i Plex, skanner Plex den og legger bildene til, akkurat som alle andre bilder. Hjelpeprogrammet er gratis, og kildekoden er offentlig på GitHub.</p>
+
+            <p>Kameraopplasting kopierer bare. Ingenting på telefonen din blir noen gang slettet eller endret, og ingenting på serveren blir noen gang overskrevet. Appen sender riktignok anonyme bruksdata, som forklart i <a href="/privacy/">personvernerklæringen (engelsk)</a>, men aldri et bilde.</p>
+
+            <h2>Slik er det nå</h2>
+
+            <p>På Linux, eller på en Mac med Docker Desktop, installeres hjelpeprogrammet med én kommando i en terminal. En KI-assistent kan også sette det opp sammen med deg ved hjelp av filen SETUP-WITH-AI.md. En assistent som kan kjøre kommandoer på serveren din, for eksempel Claude Code, Codex, Gemini CLI eller Cursor, kjører dem for deg og spør før den endrer noe utenfor hjelpeprogrammets egen mappe. En chatteassistent som ChatGPT eller Claude-appen viser deg hver kommando du skal kjøre. <a href="/nb/camera-upload/">Oppsettveiledningen</a> går gjennom hvert alternativ, trinn for trinn.</p>
+
+            <p>I Phlix åpner du <strong>Innstillinger</strong>, går til <strong>Kameraopplasting</strong> og trykker på <strong>Søk etter hjelpeprogrammet</strong> og deretter på <strong>Sjekk nettverket mitt</strong>. Når Phlix viser <strong>Fant hjelpeprogrammet</strong>, gir du mappen til denne enheten et navn og trykker på <strong>Koble til</strong>. Som eier av serveren min sammenkobler jeg telefonen uten kode. Familiemedlemmer skriver inn sammenkoblingskoden til hjelpeprogrammet.</p>
+
+            <p>Etterpå går det stort sett av seg selv. Når jeg kommer hjem og telefonen min er på Wi-Fi igjen, kopieres nye bilder med en gang mens Phlix er åpen. Når appen er lukket, lastes de opp i korte økter i bakgrunnen, hver gang iOS gir den tid. De havner i telefonens egen mappe, med en mappe for hvert år og hver måned. Det er den biten jeg hadde savnet siden 2021.</p>
+
+            <h2>Fortsatt i beta</h2>
+
+            <p>Kameraopplasting er en ny funksjon, så husk å beholde din egen sikkerhetskopi av alt du ikke kan erstatte.</p>
+
+            <p>I Phlix 1.0.22, som kom ut 29. november 2026, forteller sjekken deg hvorfor den ikke finner hjelpeprogrammet og hva du kan gjøre med det. Den nevner årsaker, for eksempel at Lokalt nettverk er slått av, at hjelpeprogrammet er stoppet, at en brannmur blokkerer eller at porten er feil. Phlix 1.0.22 kan dessuten bare sammenkobles med hjelpeprogrammet i versjon 1.0.2 eller nyere. Den nyeste versjonen av hjelpeprogrammet er 1.0.3.</p>
+
+            <p>Foreløpig finnes Phlix bare for iOS. Appen kjører på iPhone og iPad med iOS 17 eller nyere, og jeg kan ikke love noe om andre plattformer.</p>
+
+            <h2>Hjelp meg å teste den</h2>
+
+            <p>Hvis du kjører Plex Media Server hjemme og også vil ha kameraopplasting tilbake, tar jeg gjerne imot hjelpen din. Kameraopplasting finnes allerede i App Store-versjonen av Phlix. Vil du prøve nye versjoner før de kommer ut i App Store, kan du melde deg på via <a href="/beta/">betasiden (engelsk)</a>. Når du er lagt til som tester, får du en invitasjon til TestFlight på e-post fra Apple. Jeg holder den første gruppen liten så jeg rekker å følge opp tilbakemeldingene, og det koster ingenting å teste.</p>
+
+            <p>Både i App Store-versjonen og i en betaversjon når du meg direkte med <strong>Send tilbakemelding</strong> under <strong>Innstillinger</strong> i Phlix. Fortell meg hva som fungerer for deg og hva som ikke gjør det.</p>
+
+            <div class="cta-box">
+                <h3>Prøv Kameraopplasting (beta)</h3>
+                <p>Oppsettveiledningen tar deg gjennom installasjonen av hjelpeprogrammet og sammenkoblingen av iPhonen eller iPaden din. Vil du prøve nye versjoner av Phlix før de kommer ut i App Store, kan du melde deg på betatestingen i TestFlight.</p>
+                <a href="/nb/camera-upload/" class="btn" style="margin:4px">Les oppsettveiledningen</a>
+                <a href="/beta/" class="btn" style="margin:4px">Bli betatester (engelsk)</a>
+                <p class="sub">iPhone og iPad &middot; iOS 17 eller nyere. Kameraopplasting krever Phlix 1.0.21 eller nyere.</p>
+            </div>
+
+            <h2>Les også</h2>
+            <div class="related-grid">
+                <a href="/nb/blog/back-up-iphone-photos-to-plex/" class="blog-card"><span class="cat" style="color:var(--gold)">Bilder</span><h3>Sikkerhetskopier iPhone-bilder til din Plex-server</h3><p>Sikkerhetskopier iPhone-bildene til din egen Plex-server over Wi-Fi hjemme med Kameraopplasting (beta) i Phlix: krav, oppsett, sammenkobling og personvern.</p></a>
+                <a href="/nb/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">Bilder</span><h3>Kameraopplasting (beta): sikkerhetskopier iPhone-bildene til din egen Plex-server</h3><p>Kameraopplasting (beta) i Phlix sikkerhetskopierer iPhone-bildene til din egen Plex-server over Wi-Fi hjemme. Krav, installasjon, sammenkobling og personvern.</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer lang="en">
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/nb/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

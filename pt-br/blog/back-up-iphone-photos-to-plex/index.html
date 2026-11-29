@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup das fotos do iPhone no seu servidor Plex | Phlix Blog</title>
+    <meta name="description" content="Upload da Câmera (Beta) do Phlix: backup das fotos do iPhone no seu servidor Plex pelo Wi-Fi de casa. Requisitos, instalação, emparelhamento e privacidade.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/pt-br/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/back-up-iphone-photos-to-plex/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/back-up-iphone-photos-to-plex/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/pt-br/blog/back-up-iphone-photos-to-plex/">
+    <meta property="og:title" content="Como fazer backup automático das fotos do iPhone no seu servidor Plex">
+    <meta property="og:description" content="Upload da Câmera (Beta) do Phlix: backup das fotos do iPhone no seu servidor Plex pelo Wi-Fi de casa. Requisitos, instalação, emparelhamento e privacidade.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Upload da Câmera (Beta): faça backup das fotos do iPhone no seu próprio servidor Plex">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Como fazer backup automático das fotos do iPhone no seu servidor Plex">
+    <meta name="twitter:description" content="Upload da Câmera (Beta) do Phlix: backup das fotos do iPhone no seu servidor Plex pelo Wi-Fi de casa. Requisitos, instalação, emparelhamento e privacidade.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="Upload da Câmera (Beta): faça backup das fotos do iPhone no seu próprio servidor Plex">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Como fazer backup automático das fotos do iPhone no seu servidor Plex","description":"Upload da Câmera (Beta) do Phlix: backup das fotos do iPhone no seu servidor Plex pelo Wi-Fi de casa. Requisitos, instalação, emparelhamento e privacidade.","inLanguage":"pt-BR","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/pt-br/blog/back-up-iphone-photos-to-plex/","isBasedOn":"https://phlixapp.com/blog/back-up-iphone-photos-to-plex/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Backup das fotos do iPhone no seu servidor Plex","item":"https://phlixapp.com/pt-br/blog/back-up-iphone-photos-to-plex/"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"O Upload da Câmera do Phlix é a mesma coisa que o antigo Camera Upload do Plex?","acceptedAnswer":{"@type":"Answer","text":"Não. A Plex encerrou o próprio Camera Upload em 2021, e ele nunca voltou. O Upload da Câmera do Phlix é um recurso à parte, dentro de um app independente que funciona com o Plex Media Server."}},{"@type":"Question","name":"O Upload da Câmera funciona fora de casa?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele só faz upload pelo Wi-Fi de casa, nunca por dados celulares. As fotos que você tirar fora de casa são copiadas para o seu servidor depois que você chegar em casa."}},{"@type":"Question","name":"O Upload da Câmera apaga fotos do meu iPhone?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele só copia. Nada no seu iPhone ou iPad jamais é apagado ou alterado."}},{"@type":"Question","name":"Quanto custa o Upload da Câmera?","acceptedAnswer":{"@type":"Answer","text":"O auxiliar é grátis. No app, os primeiros 100 uploads são grátis, e o Phlix Pro envia o restante."}}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main" lang="en"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/pt-br/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">Início</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Backup das fotos do iPhone no seu servidor Plex</div>
+        <div class="langs" role="navigation" aria-label="Este post em outros idiomas"><span class="langs-label">Este post em outros idiomas:</span> <a href="/blog/back-up-iphone-photos-to-plex/" hreflang="en" lang="en">English</a> <a href="/de/blog/back-up-iphone-photos-to-plex/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/back-up-iphone-photos-to-plex/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/back-up-iphone-photos-to-plex/" hreflang="es" lang="es">Español</a> <a href="/it/blog/back-up-iphone-photos-to-plex/" hreflang="it" lang="it">Italiano</a> <a href="/nl/blog/back-up-iphone-photos-to-plex/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/back-up-iphone-photos-to-plex/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/back-up-iphone-photos-to-plex/" hreflang="da" lang="da">Dansk</a> <a href="/nb/blog/back-up-iphone-photos-to-plex/" hreflang="nb" lang="nb">Norsk bokmål</a> <a href="/fi/blog/back-up-iphone-photos-to-plex/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/blog/back-up-iphone-photos-to-plex/" hreflang="pl" lang="pl">Polski</a> <a href="/ja/blog/back-up-iphone-photos-to-plex/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/blog/back-up-iphone-photos-to-plex/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/back-up-iphone-photos-to-plex/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/blog/back-up-iphone-photos-to-plex/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">Fotos</span>
+                <h1>Como fazer backup automático das fotos do iPhone no seu servidor Plex</h1>
+                <p class="subtitle">A Plex encerrou o próprio Camera Upload em 2021. O Upload da Câmera (Beta) do Phlix é um recurso separado que copia as fotos e os vídeos do seu iPhone ou iPad para o seu próprio servidor pelo Wi-Fi de casa, em uma pasta que pode ficar dentro da sua biblioteca de fotos do Plex. Veja como configurar.</p>
+                <p class="meta">Jason Loomis &middot; <time datetime="2026-11-29">29 de novembro de 2026</time> &middot; 7 min de leitura</p>
+            </div>
+
+            <h2>Do que você precisa</h2>
+
+            <p>Você precisa do <strong>Plex Media Server com uma biblioteca de fotos</strong>, em um computador ou NAS capaz de executar o Docker. Também precisa de <strong>um iPhone ou iPad com iOS 17 ou posterior</strong> e do Phlix 1.0.21 ou posterior, na mesma rede de casa que o servidor.</p>
+
+            <p>O Phlix (Phlix Photos na App Store) é um app independente que funciona com o Plex Media Server. Ele mostra as fotos e os vídeos das suas bibliotecas de fotos do Plex, por pasta ou em uma linha do tempo por data.</p>
+
+            <h2>Como funciona em casa</h2>
+
+            <p>O Upload da Câmera tem duas partes. O app Phlix lê o rolo da câmera. Um pequeno programa grátis no seu servidor, o <strong>auxiliar do Upload da Câmera</strong>, recebe as fotos e as grava na pasta que você escolheu ao instalá-lo. Quando essa pasta fica dentro da sua biblioteca de fotos do Plex, o Plex encontra as fotos na varredura e as adiciona como qualquer outra foto.</p>
+
+            <p>Quando a sua conta Plex é a proprietária do servidor, o Phlix pede uma varredura ao Plex assim que as fotos chegam. Ativar <em>Verificar minha biblioteca automaticamente</em> no Plex também ajuda.</p>
+
+            <p>Os uploads só acontecem no Wi-Fi de casa, nunca por dados celulares. Quando o seu celular volta à rede de casa, o Upload da Câmera continua sozinho: as fotos novas são copiadas na hora enquanto o Phlix está aberto e, com o app fechado, em períodos curtos em segundo plano, sempre que o iOS libera tempo para ele.</p>
+
+            <h2>Passo 1: instale o auxiliar</h2>
+
+            <p>O auxiliar é um único contêiner Docker que é executado na mesma máquina que o Plex Media Server. Primeiro, escolha sua pasta de upload, para onde vão as fotos do seu celular. Ela precisa estar dentro de uma pasta incluída na sua biblioteca de fotos do Plex, senão o Plex nunca mostra as fotos. Depois, instale o auxiliar de uma destas três formas.</p>
+
+            <p><strong>A. Um único comando.</strong> No Linux, ou em um Mac com o Docker Desktop, o instalador verifica o Docker, pergunta qual é a sua pasta de upload e inicia o auxiliar. Cole isto em um terminal no servidor: <code>curl -fsSL https://phlixapp.com/camera-upload/install.sh | sh</code></p>
+
+            <p><strong>B. Deixe um assistente de IA fazer isso.</strong> O arquivo SETUP-WITH-AI.md traz instruções completas escritas para um assistente de IA. O assistente pergunta antes de alterar qualquer coisa fora da pasta do próprio auxiliar, e as instruções dizem a ele que nunca mexa no próprio Plex nem exponha nada à internet.</p>
+
+            <p>Com um assistente que pode executar comandos no seu servidor, como Claude Code, Codex, Gemini CLI ou Cursor, baixe o arquivo com <code>curl -fsSLO https://phlixapp.com/camera-upload/SETUP-WITH-AI.md</code>. Depois, inicie o assistente na mesma pasta e diga <em>Siga o SETUP-WITH-AI.md</em>. Você também pode adicionar uma skill de configuração ao Claude Code, como explica o <a href="/pt-br/camera-upload/">guia de configuração</a>.</p>
+
+            <p>Com um assistente de chat, como o ChatGPT ou o app Claude, envie o arquivo e diga <em>Me guie por isto, um passo de cada vez</em>. Ele diz cada comando que você deve executar no seu servidor.</p>
+
+            <p><strong>C. À mão, com o Docker Compose.</strong> O guia de configuração mostra cada passo. Os passos para <a href="/camera-upload/#sys-desktop">Windows</a>, <a href="/camera-upload/#sys-unraid">Unraid</a>, <a href="/camera-upload/#sys-synology">Synology</a>, <a href="/camera-upload/#sys-truenas">TrueNAS SCALE</a> e <a href="/camera-upload/#sys-qnap">QNAP</a> estão em inglês.</p>
+
+            <h2>Passo 2: emparelhe seu iPhone</h2>
+
+            <p>Com o celular no Wi-Fi de casa, abra o Phlix e vá em <strong>Ajustes</strong> e depois em <strong>Upload da Câmera</strong>. Toque em <strong>Procurar o Auxiliar</strong> e, em seguida, em <strong>Verificar Minha Rede</strong>. Nada é ativado e nada é enviado até o auxiliar ser encontrado.</p>
+
+            <p>Quando o Phlix mostrar <strong>Auxiliar encontrado</strong>, dê um nome à pasta deste dispositivo e toque em <strong>Conectar</strong>. O proprietário do servidor Plex emparelha sem código. Os familiares digitam o código de emparelhamento do auxiliar.</p>
+
+            <p>Se a verificação não encontrar o auxiliar, o Phlix 1.0.22 ou posterior diz o motivo, por exemplo, a Rede Local desativada ou o auxiliar parado, e o que fazer para resolver. O Phlix só emparelha com o auxiliar 1.0.2 ou posterior.</p>
+
+            <h2>Onde suas fotos vão parar</h2>
+
+            <p>Dentro da pasta de upload, cada celular ou tablet ganha a própria pasta, com uma pasta para cada ano e para cada mês. Uma foto tirada em novembro de 2026 em um iPhone chamado “Anna's iPhone” é armazenada assim: <code>Camera Uploads/Anna's iPhone/2026/2026-11/IMG_1234.HEIC</code></p>
+
+            <p>Cada arquivo mantém o nome e a data. A mesma foto vinda de dois celulares é armazenada uma única vez, e nada jamais é sobrescrito.</p>
+
+            <h2>Privacidade</h2>
+
+            <p>Suas fotos vão do seu celular direto para o seu servidor, criptografadas. Nenhuma delas vai para o Phlix nem para nenhum serviço de nuvem. O Upload da Câmera só copia: nada no seu celular jamais é apagado ou alterado.</p>
+
+            <p>O código-fonte do auxiliar é público no GitHub. O Phlix envia, sim, dados de uso anônimos, como explica a <a href="/privacy/">política de privacidade (em inglês)</a>, mas nunca as suas fotos.</p>
+
+            <h2>Limites que é bom conhecer</h2>
+
+            <p>O Upload da Câmera está em beta, então mantenha seu próprio backup de tudo o que você não pode substituir. Se algo der errado, toque em <strong>Enviar Feedback</strong> nos <strong>Ajustes</strong> do Phlix. A mensagem chega diretamente ao desenvolvedor.</p>
+
+            <p>Os uploads precisam do Wi-Fi de casa. Com o Phlix fechado, o iOS decide quando o app pode rodar, então os uploads acontecem em períodos curtos. Um primeiro backup grande vai mais rápido com o Phlix aberto. O Phlix funciona em iPhone e iPad com iOS 17 ou posterior. Por enquanto, é só para iOS.</p>
+
+            <h2>Perguntas</h2>
+
+            <h3>O Upload da Câmera do Phlix é a mesma coisa que o antigo Camera Upload do Plex?</h3>
+
+            <p>Não. A Plex encerrou o próprio Camera Upload em 2021, e ele nunca voltou. O Upload da Câmera do Phlix é um recurso à parte, dentro de um app independente que funciona com o Plex Media Server.</p>
+
+            <h3>O Upload da Câmera funciona fora de casa?</h3>
+
+            <p>Não. Ele só faz upload pelo Wi-Fi de casa, nunca por dados celulares. As fotos que você tirar fora de casa são copiadas para o seu servidor depois que você chegar em casa.</p>
+
+            <h3>O Upload da Câmera apaga fotos do meu iPhone?</h3>
+
+            <p>Não. Ele só copia. Nada no seu iPhone ou iPad jamais é apagado ou alterado.</p>
+
+            <h3>Quanto custa o Upload da Câmera?</h3>
+
+            <p>O auxiliar é grátis. No app, os primeiros 100 uploads são grátis, e o Phlix Pro envia o restante.</p>
+
+            <div class="cta-box">
+                <h3>Configure o Upload da Câmera</h3>
+                <p>O guia de configuração tem todos os passos e ajuda para quando algo não funciona. O Upload da Câmera já está na versão do Phlix disponível na App Store. Para testar versões novas antes de saírem na App Store, inscreva-se no beta do TestFlight. O primeiro grupo é mantido pequeno para que o desenvolvedor consiga acompanhar o feedback, e testar não custa nada.</p>
+                <a href="/pt-br/camera-upload/" class="btn" style="margin:4px">Leia o guia de configuração</a>
+                <a href="/beta/" class="btn" style="margin:4px">Seja um beta tester (em inglês)</a>
+                <p class="sub">iPhone e iPad &middot; iOS 17 ou posterior. O Upload da Câmera requer o Phlix 1.0.21 ou posterior.</p>
+            </div>
+
+            <h2>Artigos relacionados</h2>
+            <div class="related-grid">
+                <a href="/pt-br/blog/why-i-built-camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">Fotos</span><h3>Por que criei o Upload da Câmera no Phlix</h3><p>Queria o upload da câmera de volta desde que a Plex encerrou o dela em 2021, então criei um no Phlix. Como funciona no Wi-Fi de casa e o que esperar do beta.</p></a>
+                <a href="/pt-br/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">Fotos</span><h3>Upload da Câmera (Beta): faça backup das fotos do iPhone no seu próprio servidor Plex</h3><p>O Upload da Câmera (Beta) do Phlix faz backup das fotos do iPhone no seu servidor Plex pelo Wi-Fi de casa. Requisitos, instalação, emparelhamento e privacidade.</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer lang="en">
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/pt-br/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

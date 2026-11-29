@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我為什麼在 Phlix 裡做了相機上傳 | Phlix Blog</title>
+    <meta name="description" content="自從 Plex 在 2021 年終止了自己的相機上傳，我就一直想再用上類似的功能，於是把它做進了 Phlix。本文介紹它在家中 Wi-Fi 上如何運作，以及測試版的現況。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <meta property="og:title" content="我為什麼在 Phlix 裡做了相機上傳">
+    <meta property="og:description" content="自從 Plex 在 2021 年終止了自己的相機上傳，我就一直想再用上類似的功能，於是把它做進了 Phlix。本文介紹它在家中 Wi-Fi 上如何運作，以及測試版的現況。">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="相機上傳（測試版）：把 iPhone 照片備份到你自己的 Plex 伺服器">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="我為什麼在 Phlix 裡做了相機上傳">
+    <meta name="twitter:description" content="自從 Plex 在 2021 年終止了自己的相機上傳，我就一直想再用上類似的功能，於是把它做進了 Phlix。本文介紹它在家中 Wi-Fi 上如何運作，以及測試版的現況。">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="相機上傳（測試版）：把 iPhone 照片備份到你自己的 Plex 伺服器">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"我為什麼在 Phlix 裡做了相機上傳","description":"自從 Plex 在 2021 年終止了自己的相機上傳，我就一直想再用上類似的功能，於是把它做進了 Phlix。本文介紹它在家中 Wi-Fi 上如何運作，以及測試版的現況。","inLanguage":"zh-Hant","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/","isBasedOn":"https://phlixapp.com/blog/why-i-built-camera-upload/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"我為什麼在 Phlix 裡做了相機上傳","item":"https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/"}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main" lang="en"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/zh-hant/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">首頁</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; 我為什麼在 Phlix 裡做了相機上傳</div>
+        <div class="langs" role="navigation" aria-label="本文的其他語言版本"><span class="langs-label">本文的其他語言版本：</span> <a href="/blog/why-i-built-camera-upload/" hreflang="en" lang="en">English</a> <a href="/de/blog/why-i-built-camera-upload/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/why-i-built-camera-upload/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/why-i-built-camera-upload/" hreflang="es" lang="es">Español</a> <a href="/it/blog/why-i-built-camera-upload/" hreflang="it" lang="it">Italiano</a> <a href="/pt-br/blog/why-i-built-camera-upload/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/nl/blog/why-i-built-camera-upload/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/why-i-built-camera-upload/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/why-i-built-camera-upload/" hreflang="da" lang="da">Dansk</a> <a href="/nb/blog/why-i-built-camera-upload/" hreflang="nb" lang="nb">Norsk bokmål</a> <a href="/fi/blog/why-i-built-camera-upload/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/blog/why-i-built-camera-upload/" hreflang="pl" lang="pl">Polski</a> <a href="/ja/blog/why-i-built-camera-upload/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/blog/why-i-built-camera-upload/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/why-i-built-camera-upload/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">照片</span>
+                <h1>我為什麼在 Phlix 裡做了相機上傳</h1>
+                <p class="subtitle">我是長期使用 Plex 的重度使用者。自從 Plex 在 2021 年終止了自己的相機上傳，我就一直希望能再用上類似的功能。Phlix 是我投入熱情的專案。現在，Phlix 中的相機上傳（測試版）會把我手機裡的照片複製到我自己的 Plex 伺服器。以下說說我為什麼做相機上傳，以及它是怎麼運作的。</p>
+                <p class="meta">Jason Loomis &middot; <time datetime="2026-11-29">2026年11月29日</time> &middot; 閱讀約 6 分鐘</p>
+            </div>
+
+            <h2>Plex 終止相機上傳的時候</h2>
+
+            <p>Plex 在 2014 年為旗下的行動 App 加入了相機上傳功能。當時，這項功能會把你手機上的照片複製到你自己的 Plex Media Server。</p>
+
+            <p>2021 年 3 月 18 日，Plex 在其論壇上宣布將終止對相機上傳的支援，並預計在大約 90 天後，也就是 2021 年 6 月將其移除。已經上傳的照片不受影響。Plex 解釋說，許多其他 App 都提供相機上傳功能，而且 iOS 和 Android 帶來了新的格式、背景處理規則和隱私限制。</p>
+
+            <p>Plex 的相機上傳再也沒有回來。2025 年 8 月，Plex 論壇上的一位版主寫道，此功能大約在四年前就已停止。相關來源的連結請見<a href="/plex-camera-upload/">關於 Plex 相機上傳的頁面（英文）</a>。</p>
+
+            <p>Plex 提到的那些 iOS 規則同樣適用於 Phlix，Phlix 的相機上傳就在這些規則之內運作。即使如此，我還是希望手機裡的照片能自己進到我的 Plex 照片圖庫，不必手動複製。</p>
+
+            <h2>Phlix 中的相機上傳</h2>
+
+            <p>Phlix 是一款可搭配 Plex Media Server 使用的獨立 iPhone 和 iPad App。它會依資料夾，或在可拖移跳到不同年份的日期時間軸上，顯示你 Plex 照片圖庫中的照片和影片。它也能把照片和影片儲存到「照片」App，並播放幻燈片秀。</p>
+
+            <p>相機上傳的方向正好相反，是從手機到伺服器。它在 2026 年 11 月 27 日隨 Phlix 1.0.21 以測試版推出，在我自己的伺服器和手機上都能運作。這不是 Plex 以前的功能回來了，Plex 也沒有參與其中：它是一款獨立 App 中的單獨功能。</p>
+
+            <h2>運作方式</h2>
+
+            <p>相機上傳只在家中的 Wi-Fi 上運作，絕不使用行動網路，所以旅行時拍的照片要等你回家後才會上傳。在家用網路上，照片經過加密，從手機直接傳到你的伺服器。照片一張都不會傳給 Phlix 或任何雲端服務，所以我永遠看不到它們。</p>
+
+            <p>在伺服器上，由一個小巧的輔助程式負責接收照片。它是一個 Docker 容器，與 Plex Media Server 在同一台機器上執行，會把照片寫入你安裝時選擇的資料夾。如果這個資料夾位於你的 Plex 照片圖庫之中，Plex 就會像處理其他照片一樣，把這些照片掃描進圖庫。輔助程式是免費的，它的原始碼公開在 GitHub 上。</p>
+
+            <p>相機上傳只做複製。你手機上的任何內容都絕不會被刪除或變更，伺服器上的任何內容也絕不會被覆寫。如<a href="/privacy/">隱私權政策（英文）</a>所說明，App 確實會傳送匿名的使用資料，但絕不會傳送任何照片。</p>
+
+            <h2>現在用起來是什麼樣子</h2>
+
+            <p>在 Linux 或裝有 Docker Desktop 的 Mac 上，只要在終端機中執行一行指令，就能裝好輔助程式。AI 助理也可以透過 SETUP-WITH-AI.md 檔案，和你一起完成設定。能在你的伺服器上執行指令的 AI 助理，例如 Claude Code、Codex、Gemini CLI 或 Cursor，會替你執行這些指令，並在變更輔助程式自己資料夾以外的任何內容之前先詢問你。ChatGPT 或 Claude App 等聊天助理則會逐一告訴你該執行的每個指令。<a href="/zh-hant/camera-upload/">設定指南</a>一步一步說明了每種方式。</p>
+
+            <p>在 Phlix 中，開啟「<strong>設定</strong>」，進入「<strong>相機上傳</strong>」，點一下「<strong>尋找輔助程式</strong>」，再點一下「<strong>檢查我的網路</strong>」。當 Phlix 顯示「<strong>已找到輔助程式</strong>」時，為這台裝置的資料夾取個名稱，然後點一下「<strong>連線</strong>」。我是自己伺服器的擁有者，所以不需要配對碼就能配對。家庭成員則需輸入輔助程式的配對碼。</p>
+
+            <p>之後，它基本上不用我費心。我回到家、手機重新連上 Wi-Fi 後，只要 Phlix 開著，新照片就會馬上複製。Phlix 關閉時，每當 iOS 給它時間，照片就會在背景一陣一陣地複製過去。它們會存進我這支手機自己的資料夾，依年份和月份分好。這正是我從 2021 年起一直懷念的部分。</p>
+
+            <h2>仍是測試版</h2>
+
+            <p>相機上傳是新功能，所以無可取代的內容，請自己另外保留一份備份。</p>
+
+            <p>在 2026 年 11 月 29 日推出的 Phlix 1.0.22 中，檢查會說明為什麼找不到輔助程式，並告訴你該怎麼處理。它會指出具體原因，例如「區域網路」已關閉、輔助程式已停止、連線被防火牆擋住，或連接埠不對。Phlix 1.0.22 也只會與 1.0.2 或以上版本的輔助程式配對。目前的輔助程式版本是 1.0.3。</p>
+
+            <p>Phlix 目前只支援 iOS。它可在執行 iOS 17 或以上版本的 iPhone 和 iPad 上使用，至於其他平台，我無法做出任何承諾。</p>
+
+            <h2>幫我一起測試</h2>
+
+            <p>如果你也在家裡執行 Plex Media Server，也希望相機上傳這樣的功能回來，我會很高興能得到你的協助。App Store 版的 Phlix 已經包含相機上傳。如果想在新版本上架 App Store 之前先試用，請在<a href="/beta/">測試版頁面（英文）</a>報名。等你被加入測試人員名單後，Apple 會透過電子郵件寄送 TestFlight 邀請給你。我會把第一批測試人數控制得比較少，這樣才跟得上大家的回饋，而且參加測試完全免費。</p>
+
+            <p>無論是 App Store 版還是測試版，透過 Phlix「<strong>設定</strong>」中的「<strong>傳送意見回饋</strong>」，你的意見都會直接送到我這裡。告訴我哪些地方好用、哪些地方不行。</p>
+
+            <div class="cta-box">
+                <h3>試用相機上傳（測試版）</h3>
+                <p>設定指南會一步步帶你安裝輔助程式，並配對你的 iPhone 或 iPad。如果想在 Phlix 的新版本上架 App Store 之前先試用，請報名參加 TestFlight 測試。</p>
+                <a href="/zh-hant/camera-upload/" class="btn" style="margin:4px">閱讀設定指南</a>
+                <a href="/beta/" class="btn" style="margin:4px">報名成為測試人員（英文）</a>
+                <p class="sub">iPhone 和 iPad &middot; iOS 17 或以上版本。相機上傳需要 Phlix 1.0.21 或以上版本。</p>
+            </div>
+
+            <h2>相關文章</h2>
+            <div class="related-grid">
+                <a href="/zh-hant/blog/back-up-iphone-photos-to-plex/" class="blog-card"><span class="cat" style="color:var(--gold)">照片</span><h3>如何把 iPhone 照片備份到你的 Plex 伺服器</h3><p>用 Phlix 的相機上傳（測試版），透過家中的 Wi-Fi 把 iPhone 照片備份到你自己的 Plex 伺服器。本文說明所需條件、設定、配對和隱私。</p></a>
+                <a href="/zh-hant/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">照片</span><h3>相機上傳（測試版）：把 iPhone 照片備份到你自己的 Plex 伺服器</h3><p>Phlix 中的相機上傳（測試版）會透過家中的 Wi-Fi，把你 iPhone 上的照片備份到你自己的 Plex 伺服器。本頁說明你需要準備什麼、安裝步驟、如何配對，以及隱私保護。</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer lang="en">
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/zh-hant/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

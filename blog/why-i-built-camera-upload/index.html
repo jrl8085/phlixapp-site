@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why I Built Camera Upload into Phlix | Phlix Blog</title>
+    <meta name="description" content="I had wanted camera upload back since Plex ended its own in 2021, so I built it into Phlix. How it works on your home Wi-Fi, and what to expect from the beta.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <meta property="og:title" content="Why I Built Camera Upload into Phlix">
+    <meta property="og:description" content="I had wanted camera upload back since Plex ended its own in 2021, so I built it into Phlix. How it works on your home Wi-Fi, and what to expect from the beta.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Camera Upload (Beta) in Phlix: back up your iPhone photos to your own Plex server, shown on the Camera Upload screen with everything backed up">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why I Built Camera Upload into Phlix">
+    <meta name="twitter:description" content="I had wanted camera upload back since Plex ended its own in 2021, so I built it into Phlix. How it works on your home Wi-Fi, and what to expect from the beta.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="Camera Upload (Beta) in Phlix: back up your iPhone photos to your own Plex server, shown on the Camera Upload screen with everything backed up">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Why I Built Camera Upload into Phlix","description":"I had wanted camera upload back since Plex ended its own in 2021, so I built it into Phlix. How it works on your home Wi-Fi, and what to expect from the beta.","inLanguage":"en","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/why-i-built-camera-upload/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Why I Built Camera Upload into Phlix","item":"https://phlixapp.com/blog/why-i-built-camera-upload/"}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Why I Built Camera Upload into Phlix</div>
+        <div class="langs" role="navigation" aria-label="This post in other languages"><span class="langs-label">This post in other languages:</span> <a href="/de/blog/why-i-built-camera-upload/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/why-i-built-camera-upload/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/why-i-built-camera-upload/" hreflang="es" lang="es">Español</a> <a href="/it/blog/why-i-built-camera-upload/" hreflang="it" lang="it">Italiano</a> <a href="/pt-br/blog/why-i-built-camera-upload/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/nl/blog/why-i-built-camera-upload/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/why-i-built-camera-upload/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/why-i-built-camera-upload/" hreflang="da" lang="da">Dansk</a> <a href="/nb/blog/why-i-built-camera-upload/" hreflang="nb" lang="nb">Norsk bokmål</a> <a href="/fi/blog/why-i-built-camera-upload/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/blog/why-i-built-camera-upload/" hreflang="pl" lang="pl">Polski</a> <a href="/ja/blog/why-i-built-camera-upload/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/blog/why-i-built-camera-upload/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/why-i-built-camera-upload/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/blog/why-i-built-camera-upload/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">Photos</span>
+                <h1>Why I Built Camera Upload into Phlix</h1>
+                <p class="subtitle">I am a long-time Plex super user, and I had wanted camera upload back ever since Plex ended its own in 2021. Phlix is my passion project, and Camera Upload (Beta) in Phlix now copies the photos from my phone to my own Plex server. Here is why I built it, and how it works.</p>
+                <p class="meta">By Jason Loomis &middot; <time datetime="2026-11-29">November 29, 2026</time> &middot; 6 min read</p>
+            </div>
+
+            <h2>When Plex Ended Camera Upload</h2>
+
+            <p>Plex added Camera Upload to its mobile apps in 2014. It copied the photos on your phone to your own Plex Media Server.</p>
+
+            <p>On March 18, 2021, Plex announced on its forum that it was ending support for Camera Upload, with removal targeted about 90 days later, in June 2021. Photos already uploaded were not affected. Plex explained that many other apps offered camera upload, and that iOS and Android had brought new formats, background processing rules and privacy restrictions.</p>
+
+            <p>It never came back. In August 2025, a moderator on Plex's forum wrote that the feature was discontinued about four years earlier. The sources are linked on <a href="/plex-camera-upload/">the page about Plex's Camera Upload</a>.</p>
+
+            <p>The iOS rules Plex mentioned apply to Phlix too, and Camera Upload works within them. Even so, I wanted the photos from my phone to land in my Plex photo library on their own.</p>
+
+            <h2>Camera Upload in Phlix</h2>
+
+            <p>Phlix is an independent iPhone and iPad app that works with Plex Media Server. It shows the photos and videos in your Plex photo libraries by folder, or on a date timeline with a year scrubber. It also saves them to the Photos app and plays slideshows.</p>
+
+            <p>Camera Upload goes the other way, from the phone to the server. It arrived as a beta in Phlix 1.0.21 on November 27, 2026, and it works on my own server and phone. It is not Plex's old feature coming back, and Plex is not involved: it is a separate feature of an independent app.</p>
+
+            <h2>How It Works</h2>
+
+            <p>Camera Upload works only on your home Wi-Fi, never over mobile data, so photos from a trip wait until you get home. On your home network, the photos go from the phone straight to your server, encrypted. None of them go to Phlix or to any cloud service, so I never see them.</p>
+
+            <p>On the server, a small helper receives the photos. It is one Docker container that runs next to Plex Media Server and writes the photos into the folder you chose when you installed it. If that folder is inside your Plex photo library, Plex scans them in like any other photo. The helper is free, and its source code is public on GitHub.</p>
+
+            <p>Camera Upload only copies. Nothing on your phone is ever deleted or changed, and nothing on the server is ever overwritten. The app does send anonymous usage data, as its <a href="/privacy/">privacy policy</a> explains, but never a photo.</p>
+
+            <h2>What It Is Like Now</h2>
+
+            <p>On Linux, or a Mac with Docker Desktop, the helper installs with one command in a terminal. An AI assistant can also set it up with you, from the file SETUP-WITH-AI.md. An assistant that can run commands on your server, such as Claude Code, Codex, Gemini CLI or Cursor, runs them for you and asks before it changes anything outside the helper's own folder. A chat assistant such as ChatGPT or the Claude app tells you each command to run. The <a href="/camera-upload/">setup guide</a> has each way, step by step.</p>
+
+            <p>In Phlix, you open <strong>Settings</strong>, then <strong>Camera Upload</strong>, and tap <strong>Check for the Helper</strong>, then <strong>Check My Network</strong>. When Phlix says <strong>Helper found</strong>, you name this device's folder and tap <strong>Connect</strong>. As the owner of my server, I pair without a code. Family members type the helper's pairing code.</p>
+
+            <p>After that, it mostly stays out of the way. When I get home and my phone is back on the Wi-Fi, new photos copy straight away while Phlix is open. While it is closed, they go in short bursts in the background, whenever iOS gives it time. They land in my phone's own folder, with a folder for each year and each month. That is the part I had missed since 2021.</p>
+
+            <h2>Still in Beta</h2>
+
+            <p>Camera Upload is new, so please keep your own backup of anything you cannot replace.</p>
+
+            <p>In Phlix 1.0.22, out on November 29, 2026, the check tells you why it cannot find the helper and what to do about it. It names causes such as Local Network switched off, a stopped helper, a firewall or the wrong port. Phlix 1.0.22 also pairs only with helper 1.0.2 or later. The current helper is 1.0.3.</p>
+
+            <p>Phlix is iOS only for now. It runs on iPhone and iPad with iOS 17 or later, and I cannot promise anything about other platforms.</p>
+
+            <h2>Help Me Test It</h2>
+
+            <p>If you run Plex Media Server at home and want camera upload back too, I would be glad to have your help. Camera Upload is already in the App Store version of Phlix. To try new versions before they reach the App Store, sign up on the <a href="/beta/">beta page</a>. Apple then emails you a TestFlight invitation when you are added. I am keeping the first group small so I can keep up with feedback, and testing costs nothing.</p>
+
+            <p>In the App Store version and in a beta, <strong>Send Feedback</strong> in Phlix's <strong>Settings</strong> reaches me directly. Tell me what works for you and what does not.</p>
+
+            <div class="cta-box">
+                <h3>Try Camera Upload (Beta)</h3>
+                <p>The setup guide walks you through installing the helper and pairing your iPhone or iPad. To try new versions of Phlix before they reach the App Store, sign up for the TestFlight beta.</p>
+                <a href="/camera-upload/" class="btn" style="margin:4px">Read the setup guide</a>
+                <a href="/beta/" class="btn" style="margin:4px">Become a beta tester</a>
+                <p class="sub">iPhone and iPad &middot; iOS 17 or later. Camera Upload needs Phlix 1.0.21 or later.</p>
+            </div>
+
+            <h2>Related Articles</h2>
+            <div class="related-grid">
+                <a href="/blog/back-up-iphone-photos-to-plex/" class="blog-card"><span class="cat" style="color:var(--gold)">Photos</span><h3>How to Back Up iPhone Photos to Your Plex Server</h3><p>Back up your iPhone photos to your own Plex server on your home Wi-Fi with Camera Upload (Beta) in Phlix: what you need, the setup, pairing and privacy.</p></a>
+                <a href="/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">Photos</span><h3>Camera Upload (Beta): Back Up iPhone Photos to Your Plex Server</h3><p>The setup guide: install the free helper in Docker, connect your iPhone, and what the beta does and does not do.</p></a>
+                <a href="/plex-camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">Photos</span><h3>Plex Camera Upload: What Happened, and What to Use Now</h3><p>Plex ended its Camera Upload in 2021. How to get iPhone photos into your Plex library today, including Camera Upload (Beta) in Phlix.</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

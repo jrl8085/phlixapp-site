@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>私がPhlixにカメラアップロードを組み込んだ理由 | Phlix Blog</title>
+    <meta name="description" content="2021年にPlexが自社のカメラアップロードを終了してから、同じような機能がずっと欲しくてPhlixに組み込みました。自宅のWi-Fiでの仕組みと、ベータ版で知っておきたいこと。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <meta property="og:title" content="私がPhlixにカメラアップロードを組み込んだ理由">
+    <meta property="og:description" content="2021年にPlexが自社のカメラアップロードを終了してから、同じような機能がずっと欲しくてPhlixに組み込みました。自宅のWi-Fiでの仕組みと、ベータ版で知っておきたいこと。">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="fi_FI">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="カメラアップロード（ベータ版）：iPhoneの写真を自分のPlexサーバーにバックアップ">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="私がPhlixにカメラアップロードを組み込んだ理由">
+    <meta name="twitter:description" content="2021年にPlexが自社のカメラアップロードを終了してから、同じような機能がずっと欲しくてPhlixに組み込みました。自宅のWi-Fiでの仕組みと、ベータ版で知っておきたいこと。">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="カメラアップロード（ベータ版）：iPhoneの写真を自分のPlexサーバーにバックアップ">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"私がPhlixにカメラアップロードを組み込んだ理由","description":"2021年にPlexが自社のカメラアップロードを終了してから、同じような機能がずっと欲しくてPhlixに組み込みました。自宅のWi-Fiでの仕組みと、ベータ版で知っておきたいこと。","inLanguage":"ja","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/ja/blog/why-i-built-camera-upload/","isBasedOn":"https://phlixapp.com/blog/why-i-built-camera-upload/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"私がPhlixにカメラアップロードを組み込んだ理由","item":"https://phlixapp.com/ja/blog/why-i-built-camera-upload/"}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main" lang="en"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/ja/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">ホーム</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; 私がPhlixにカメラアップロードを組み込んだ理由</div>
+        <div class="langs" role="navigation" aria-label="この記事のほかの言語版"><span class="langs-label">この記事のほかの言語版：</span> <a href="/blog/why-i-built-camera-upload/" hreflang="en" lang="en">English</a> <a href="/de/blog/why-i-built-camera-upload/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/why-i-built-camera-upload/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/why-i-built-camera-upload/" hreflang="es" lang="es">Español</a> <a href="/it/blog/why-i-built-camera-upload/" hreflang="it" lang="it">Italiano</a> <a href="/pt-br/blog/why-i-built-camera-upload/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/nl/blog/why-i-built-camera-upload/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/why-i-built-camera-upload/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/why-i-built-camera-upload/" hreflang="da" lang="da">Dansk</a> <a href="/nb/blog/why-i-built-camera-upload/" hreflang="nb" lang="nb">Norsk bokmål</a> <a href="/fi/blog/why-i-built-camera-upload/" hreflang="fi" lang="fi">Suomi</a> <a href="/pl/blog/why-i-built-camera-upload/" hreflang="pl" lang="pl">Polski</a> <a href="/ko/blog/why-i-built-camera-upload/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/why-i-built-camera-upload/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/blog/why-i-built-camera-upload/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">写真</span>
+                <h1>私がPhlixにカメラアップロードを組み込んだ理由</h1>
+                <p class="subtitle">私は長年Plexを使い込んできたヘビーユーザーで、2021年にPlexが自社のカメラアップロードを終了してから、同じような機能をもう一度使いたいとずっと思っていました。Phlixは私が情熱を注いでいるプロジェクトです。今ではPhlixのカメラアップロード（ベータ版）が、私のiPhoneの写真を自分のPlexサーバーにコピーしてくれます。この記事では、カメラアップロードを作った理由と、その仕組みについて書きます。</p>
+                <p class="meta">Jason Loomis &middot; <time datetime="2026-11-29">2026年11月29日</time> &middot; 6分で読めます</p>
+            </div>
+
+            <h2>Plexがカメラアップロードを終了したとき</h2>
+
+            <p>Plexは2014年、自社のモバイルアプリにカメラアップロードを追加しました。スマートフォンの写真を、自分のPlex Media Serverにコピーする機能でした。</p>
+
+            <p>2021年3月18日、Plexはフォーラムで、カメラアップロードのサポートを終了すると発表しました。削除はその約90日後、2021年6月に予定されていました。すでにアップロードされた写真に影響はありませんでした。Plexは理由として、カメラアップロードを提供するアプリがほかに数多くあること、そしてiOSとAndroidが新しいフォーマット、バックグラウンド処理のルール、プライバシーの制限を導入したことを挙げていました。</p>
+
+            <p>その後、Plexのカメラアップロードが復活することはありませんでした。2025年8月には、Plexのフォーラムのモデレーターが、この機能は約4年前に終了したと書いています。出典へのリンクは、<a href="/plex-camera-upload/">Plexのカメラアップロードについてのページ（英語）</a>にまとめています。</p>
+
+            <p>Plexが挙げたiOSのルールはPhlixにも当てはまり、Phlixのカメラアップロードはその範囲内で動作します。それでも私は、自分のiPhoneの写真が自動でPlexの写真ライブラリに入るようにしたかったのです。</p>
+
+            <h2>Phlixのカメラアップロード</h2>
+
+            <p>Phlixは、Plex Media Serverと連携して動作する、iPhoneとiPad向けの独立したアプリです。Plexの写真ライブラリにある写真とビデオを、フォルダごとに、またはドラッグで年を移動できる日付順のタイムラインで表示します。写真やビデオを「写真」アプリに保存したり、スライドショーを再生したりすることもできます。</p>
+
+            <p>カメラアップロードはその逆方向で、iPhoneからサーバーへ写真を送ります。2026年11月27日にPhlix 1.0.21でベータ版として登場し、私自身のサーバーとiPhoneで動いています。Plexの以前の機能が復活したわけではなく、Plexは関わっていません。独立したアプリの、別個の機能です。</p>
+
+            <h2>仕組み</h2>
+
+            <p>カメラアップロードは自宅のWi-Fiでのみ動作し、モバイル通信で動作することは一切ありません。そのため、旅行中に撮った写真は、帰宅するまで待つことになります。自宅のネットワークでは、写真はiPhoneから自分のサーバーへ、暗号化されて直接届きます。Phlixにも、どのクラウドサービスにも1枚も送られないので、私が写真を見ることはありません。</p>
+
+            <p>サーバー側では、小さなヘルパーが写真を受け取ります。ヘルパーは、Plex Media Serverと同じマシンで動作する1つのDockerコンテナで、インストール時に選んだフォルダに写真を書き込みます。そのフォルダがPlexの写真ライブラリの中にあれば、Plexはほかの写真と同じようにスキャンして取り込みます。ヘルパーは無料で、ソースコードはGitHubで公開されています。</p>
+
+            <p>カメラアップロードはコピーするだけです。iPhone上のものが削除されたり変更されたりすることは一切なく、サーバー上のものが上書きされることも一切ありません。なお、アプリは<a href="/privacy/">プライバシーポリシー（英語）</a>で説明しているとおり匿名の利用状況データを送信しますが、写真を送ることは決してありません。</p>
+
+            <h2>今の使い心地</h2>
+
+            <p>Linux、またはDocker Desktopを入れたMacでは、ターミナルでコマンドを1つ実行するだけでヘルパーをインストールできます。SETUP-WITH-AI.mdというファイルを使って、AIアシスタントと一緒にセットアップすることもできます。Claude Code、Codex、Gemini CLI、Cursorなど、サーバー上でコマンドを実行できるアシスタントは、コマンドを代わりに実行し、ヘルパー専用のフォルダ以外のものを変更する前には確認を求めます。ChatGPTやClaudeアプリなどのチャット型アシスタントは、実行するコマンドを1つずつ教えてくれます。どの方法も、<a href="/ja/camera-upload/">セットアップガイド</a>で順を追って説明しています。</p>
+
+            <p>Phlixで「<strong>設定</strong>」›「<strong>カメラアップロード</strong>」の順に開き、「<strong>ヘルパーを探す</strong>」、「<strong>ネットワークを確認</strong>」の順にタップします。「<strong>ヘルパーが見つかりました</strong>」と表示されたら、このデバイスのフォルダに名前を付けて「<strong>接続</strong>」をタップします。私はサーバーの所有者なので、コードなしでペアリングします。家族はヘルパーのペアリングコードを入力します。</p>
+
+            <p>その後は、ほとんど手がかかりません。帰宅してiPhoneが自宅のWi-Fiにつながると、Phlixを開いている間は新しい写真がすぐにコピーされます。閉じている間は、iOSが時間を割り当てたときに、バックグラウンドで少しずつ送られます。写真は私のiPhone専用のフォルダに入り、年ごと、月ごとのフォルダに分かれます。2021年からずっと欲しかったのは、まさにこの部分です。</p>
+
+            <h2>まだベータ版です</h2>
+
+            <p>カメラアップロードはまだ新しい機能なので、替えのきかないものはご自身でも別にバックアップを保管してください。</p>
+
+            <p>2026年11月29日に公開されたPhlix 1.0.22では、確認でヘルパーが見つからないとき、その理由と対処方法が表示されるようになりました。たとえば、「ローカルネットワーク」がオフになっている、ヘルパーが停止している、ファイアウォールで通信がブロックされている、ポートが間違っている、といった原因を示します。また、Phlix 1.0.22がペアリングするのは、ヘルパー1.0.2以降だけです。ヘルパーの現在のバージョンは1.0.3です。</p>
+
+            <p>Phlixは今のところiOSだけに対応しています。iOS 17以降のiPhoneとiPadで動作します。ほかのプラットフォームについては、何もお約束できません。</p>
+
+            <h2>テストに協力してください</h2>
+
+            <p>自宅でPlex Media Serverを動かしていて、私と同じく、カメラアップロードのような機能をまた使いたいと思っている方に、ぜひ協力していただけるとうれしいです。カメラアップロードは、App Store版のPhlixにすでに入っています。App Storeで公開される前の新しいバージョンを試したい場合は、<a href="/beta/">ベータ版のページ（英語）</a>から登録してください。テスターとして追加されると、AppleからTestFlightの招待メールが届きます。フィードバックにきちんと対応できるよう、最初のグループは少人数にしています。テストへの参加は無料です。</p>
+
+            <p>App Store版でもベータ版でも、Phlixの「<strong>設定</strong>」にある「<strong>フィードバックを送信</strong>」から送った内容は、私に直接届きます。うまくいったこと、いかなかったことを教えてください。</p>
+
+            <div class="cta-box">
+                <h3>カメラアップロード（ベータ版）を試す</h3>
+                <p>セットアップガイドでは、ヘルパーのインストールから、iPhoneやiPadのペアリングまでを順に説明しています。App Storeで公開される前のPhlixの新しいバージョンを試したい場合は、TestFlightのベータ版に登録してください。</p>
+                <a href="/ja/camera-upload/" class="btn" style="margin:4px">セットアップガイドを読む</a>
+                <a href="/beta/" class="btn" style="margin:4px">ベータテスターに応募する（英語）</a>
+                <p class="sub">iPhoneとiPad &middot; iOS 17以降。カメラアップロードにはPhlix 1.0.21以降が必要です。</p>
+            </div>
+
+            <h2>関連記事</h2>
+            <div class="related-grid">
+                <a href="/ja/blog/back-up-iphone-photos-to-plex/" class="blog-card"><span class="cat" style="color:var(--gold)">写真</span><h3>iPhoneの写真をPlexサーバーにバックアップする方法</h3><p>iPhoneの写真を自宅のWi-FiでPlexサーバーにバックアップする方法。Phlixのカメラアップロード（ベータ版）に必要なもの、設定、ペアリング、プライバシーを解説します。</p></a>
+                <a href="/ja/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">写真</span><h3>カメラアップロード（ベータ版）：iPhoneの写真を自分のPlexサーバーにバックアップ</h3><p>Phlixのカメラアップロード（ベータ版）で、iPhoneの写真を自宅のWi-Fiで自分のPlexサーバーにバックアップ。必要なもの、インストール手順、ペアリング、プライバシーを解説します。</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer lang="en">
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/ja/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miksi rakensin Kameralatauksen Phlixiin | Phlix Blog</title>
+    <meta name="description" content="Plex lopetti kameralatauksensa vuonna 2021. Kaipasin sitä, joten rakensin oman Phlixiin. Miten se toimii kotisi Wi-Fi-verkossa ja mitä beetalta voi odottaa.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="en" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="de" href="https://phlixapp.com/de/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fr" href="https://phlixapp.com/fr/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="es" href="https://phlixapp.com/es/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="it" href="https://phlixapp.com/it/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pt-BR" href="https://phlixapp.com/pt-br/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nl" href="https://phlixapp.com/nl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="sv" href="https://phlixapp.com/sv/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="da" href="https://phlixapp.com/da/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="nb" href="https://phlixapp.com/nb/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="fi" href="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="pl" href="https://phlixapp.com/pl/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ja" href="https://phlixapp.com/ja/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="ko" href="https://phlixapp.com/ko/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://phlixapp.com/zh-hans/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://phlixapp.com/zh-hant/blog/why-i-built-camera-upload/">
+    <link rel="alternate" hreflang="x-default" href="https://phlixapp.com/blog/why-i-built-camera-upload/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/fi/blog/why-i-built-camera-upload/">
+    <meta property="og:title" content="Miksi rakensin Kameralatauksen Phlixiin">
+    <meta property="og:description" content="Plex lopetti kameralatauksensa vuonna 2021. Kaipasin sitä, joten rakensin oman Phlixiin. Miten se toimii kotisi Wi-Fi-verkossa ja mitä beetalta voi odottaa.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:locale" content="fi_FI">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="nl_NL">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:locale:alternate" content="da_DK">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="pl_PL">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:locale:alternate" content="ko_KR">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:locale:alternate" content="zh_TW">
+    <meta property="og:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kameralataus (beeta): varmuuskopioi iPhonesi kuvat omalle Plex-palvelimellesi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Miksi rakensin Kameralatauksen Phlixiin">
+    <meta name="twitter:description" content="Plex lopetti kameralatauksensa vuonna 2021. Kaipasin sitä, joten rakensin oman Phlixiin. Miten se toimii kotisi Wi-Fi-verkossa ja mitä beetalta voi odottaa.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-camera-upload.jpg">
+    <meta name="twitter:image:alt" content="Kameralataus (beeta): varmuuskopioi iPhonesi kuvat omalle Plex-palvelimellesi">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <style>
+        .langs { max-width: 720px; margin: 0 auto; padding: 10px 24px 0; font-size: 0.82rem; color: var(--text-3); line-height: 2; }
+        .langs a { color: var(--text-2); margin-right: 10px; white-space: nowrap; }
+        .langs-label { margin-right: 8px; }
+        :lang(ja) em, :lang(ko) em, :lang(zh) em { font-style: normal; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Miksi rakensin Kameralatauksen Phlixiin","description":"Plex lopetti kameralatauksensa vuonna 2021. Kaipasin sitä, joten rakensin oman Phlixiin. Miten se toimii kotisi Wi-Fi-verkossa ja mitä beetalta voi odottaa.","inLanguage":"fi","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/fi/blog/why-i-built-camera-upload/","isBasedOn":"https://phlixapp.com/blog/why-i-built-camera-upload/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Miksi rakensin Kameralatauksen Phlixiin","item":"https://phlixapp.com/fi/blog/why-i-built-camera-upload/"}]}
+    </script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main" lang="en"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/fi/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <main>
+        <div class="breadcrumb"><a href="/">Etusivu</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Miksi rakensin Kameralatauksen Phlixiin</div>
+        <div class="langs" role="navigation" aria-label="Tämä kirjoitus muilla kielillä"><span class="langs-label">Tämä kirjoitus muilla kielillä:</span> <a href="/blog/why-i-built-camera-upload/" hreflang="en" lang="en">English</a> <a href="/de/blog/why-i-built-camera-upload/" hreflang="de" lang="de">Deutsch</a> <a href="/fr/blog/why-i-built-camera-upload/" hreflang="fr" lang="fr">Français</a> <a href="/es/blog/why-i-built-camera-upload/" hreflang="es" lang="es">Español</a> <a href="/it/blog/why-i-built-camera-upload/" hreflang="it" lang="it">Italiano</a> <a href="/pt-br/blog/why-i-built-camera-upload/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/nl/blog/why-i-built-camera-upload/" hreflang="nl" lang="nl">Nederlands</a> <a href="/sv/blog/why-i-built-camera-upload/" hreflang="sv" lang="sv">Svenska</a> <a href="/da/blog/why-i-built-camera-upload/" hreflang="da" lang="da">Dansk</a> <a href="/nb/blog/why-i-built-camera-upload/" hreflang="nb" lang="nb">Norsk bokmål</a> <a href="/pl/blog/why-i-built-camera-upload/" hreflang="pl" lang="pl">Polski</a> <a href="/ja/blog/why-i-built-camera-upload/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/blog/why-i-built-camera-upload/" hreflang="ko" lang="ko">한국어</a> <a href="/zh-hans/blog/why-i-built-camera-upload/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a href="/zh-hant/blog/why-i-built-camera-upload/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+
+        <article>
+            <div class="article-header">
+                <span class="cat" style="color:var(--gold)">Kuvat</span>
+                <h1>Miksi rakensin Kameralatauksen Phlixiin</h1>
+                <p class="subtitle">Olen pitkän linjan Plexin suurkäyttäjä, ja olin halunnut kameralatauksen takaisin siitä asti, kun Plex lopetti omansa vuonna 2021. Phlix on intohimoprojektini, ja nyt Phlixin Kameralataus (beeta) kopioi puhelimeni kuvat omalle Plex-palvelimelleni. Tässä kerron, miksi rakensin ominaisuuden ja miten se toimii.</p>
+                <p class="meta">Jason Loomis &middot; <time datetime="2026-11-29">29. marraskuuta 2026</time> &middot; Lukuaika 6 min</p>
+            </div>
+
+            <h2>Kun Plex lopetti kameralatauksen</h2>
+
+            <p>Plex lisäsi kameralatausominaisuuden mobiilisovelluksiinsa vuonna 2014. Ominaisuus kopioi puhelimesi kuvat omalle Plex Media Serverillesi.</p>
+
+            <p>Plex ilmoitti foorumillaan 18. maaliskuuta 2021 lopettavansa kameralatauksen tuen. Ominaisuuden poistaminen oli suunniteltu noin 90 päivän päähän eli kesäkuulle 2021. Jo palvelimelle ladattuihin kuviin muutos ei vaikuttanut. Plex kertoi, että monet muut sovellukset tarjosivat kameralatausta ja että iOS ja Android olivat tuoneet mukanaan uusia tiedostomuotoja, taustakäsittelyä koskevia sääntöjä ja tietosuojarajoituksia.</p>
+
+            <p>Ominaisuus ei koskaan palannut. Elokuussa 2025 Plexin foorumin moderaattori kirjoitti, että kameralataus oli lopetettu noin neljä vuotta aiemmin. Linkit lähteisiin löytyvät <a href="/plex-camera-upload/">Plexin kameralatausta käsittelevältä sivulta (englanniksi)</a>.</p>
+
+            <p>Plexin mainitsemat iOS:n säännöt koskevat myös Phlixiä, ja Kameralataus toimii niiden rajoissa. Silti halusin, että puhelimeni kuvat päätyisivät Plex-kuvakirjastooni itsestään.</p>
+
+            <h2>Kameralataus Phlixissä</h2>
+
+            <p>Phlix on itsenäinen iPhone- ja iPad-sovellus, joka toimii Plex Media Serverin kanssa. Se näyttää Plex-kuvakirjastojesi kuvat ja videot kansioittain tai aikajanalla päivämäärän mukaan, ja aikajanalla on vuosivalitsin. Lisäksi se tallentaa niitä Kuvat-appiin ja toistaa diaesityksiä.</p>
+
+            <p>Kameralataus kulkee toiseen suuntaan, puhelimesta palvelimelle. Se tuli Phlixiin beetana 27. marraskuuta 2026 versiossa 1.0.21, ja se toimii omalla palvelimellani ja puhelimellani. Kyse ei ole Plexin vanhan ominaisuuden paluusta, eikä Plex ole mukana: se on itsenäisen sovelluksen erillinen ominaisuus.</p>
+
+            <h2>Näin se toimii</h2>
+
+            <p>Kameralataus toimii vain kotisi Wi-Fi-verkossa, ei koskaan mobiilidatan kautta, joten matkalla otetut kuvat odottavat, kunnes palaat kotiin. Kotiverkossasi kuvat kulkevat puhelimesta salattuina suoraan palvelimellesi. Yksikään niistä ei mene Phlixille eikä mihinkään pilvipalveluun, joten en näe niitä koskaan.</p>
+
+            <p>Palvelimella kuvat ottaa vastaan pieni apuohjelma. Se on yksi Docker-kontti, joka toimii samalla koneella kuin Plex Media Server ja tallentaa kuvat kansioon, jonka valitsit apuohjelmaa asentaessasi. Jos tuo kansio on Plex-kuvakirjastosi sisällä, Plex skannaa kuvat kirjastoon samalla tavalla kuin muutkin kuvat. Apuohjelma on ilmainen, ja sen lähdekoodi on julkisesti saatavilla GitHubissa.</p>
+
+            <p>Kameralataus vain kopioi. Puhelimessasi ei koskaan poisteta eikä muuteta mitään, eikä palvelimella koskaan kirjoiteta mitään päälle. Sovellus lähettää kyllä anonyymejä käyttötietoja, kuten sen <a href="/privacy/">tietosuojakäytäntö (englanniksi)</a> kertoo, mutta ei koskaan yhtään kuvaa.</p>
+
+            <h2>Millaista se on nyt</h2>
+
+            <p>Linuxissa tai Macissa, jossa on Docker Desktop, apuohjelma asentuu yhdellä komennolla päätteessä. Tekoälyavustaja voi myös ottaa sen käyttöön yhdessä kanssasi tiedoston SETUP-WITH-AI.md avulla. Jos avustaja voi ajaa komentoja palvelimellasi, kuten Claude Code, Codex, Gemini CLI tai Cursor, se ajaa ne puolestasi ja kysyy lupaa, ennen kuin muuttaa mitään apuohjelman oman kansion ulkopuolella. Keskusteluavustaja, kuten ChatGPT tai Claude-sovellus, kertoo sinulle jokaisen ajettavan komennon. <a href="/fi/camera-upload/">Käyttöönotto-opas</a> käy jokaisen tavan läpi vaihe vaiheelta.</p>
+
+            <p>Phlixissä avaat kohdan <strong>Asetukset</strong> › <strong>Kameralataus</strong> ja napautat <strong>Etsi apuohjelmaa</strong> ja sitten <strong>Tarkista verkkoni</strong>. Kun Phlix ilmoittaa <strong>Apuohjelma löytyi</strong>, annat tämän laitteen kansiolle nimen ja napautat <strong>Yhdistä</strong>. Palvelimeni omistajana muodostan parin ilman koodia. Perheenjäsenet syöttävät apuohjelman parinmuodostuskoodin.</p>
+
+            <p>Sen jälkeen Kameralataus ei juuri vaadi huomiota. Kun tulen kotiin ja puhelimeni on taas Wi-Fi-verkossa, uudet kuvat kopioituvat saman tien, jos Phlix on auki. Jos se on suljettu, kuvat siirtyvät taustalla lyhyissä jaksoissa aina, kun iOS antaa sille aikaa. Ne päätyvät puhelimeni omaan kansioon, jossa on kansio kullekin vuodelle ja kuukaudelle. Juuri sitä olin kaivannut vuodesta 2021.</p>
+
+            <h2>Yhä beetavaiheessa</h2>
+
+            <p>Kameralataus on uusi ominaisuus, joten säilytäthän oma varmuuskopiosi kaikesta, mitä et voi korvata.</p>
+
+            <p>Phlixin versiossa 1.0.22, joka julkaistiin 29. marraskuuta 2026, tarkistus kertoo, miksi se ei löydä apuohjelmaa ja mitä asialle voi tehdä. Se mainitsee syitä, kuten pois päältä olevan Lähiverkko-asetuksen, pysähtyneen apuohjelman, palomuurin tai väärän portin. Lisäksi Phlix 1.0.22 muodostaa parin vain apuohjelman version 1.0.2 tai uudemman kanssa. Apuohjelman nykyinen versio on 1.0.3.</p>
+
+            <p>Phlix on toistaiseksi vain iOS:lle. Se toimii iPhonessa ja iPadissa, joissa on iOS 17 tai uudempi, enkä voi luvata mitään muista alustoista.</p>
+
+            <h2>Auta minua testaamaan</h2>
+
+            <p>Jos sinulla on kotona Plex Media Server ja haluat sinäkin kameralatauksen takaisin, otan apusi ilolla vastaan. Kameralataus on jo mukana Phlixin App Store -versiossa. Jos haluat kokeilla uusia versioita, ennen kuin ne julkaistaan App Storessa, ilmoittaudu <a href="/beta/">beetasivulla (englanniksi)</a>. Kun sinut on lisätty testaajaksi, Apple lähettää sinulle TestFlight-kutsun sähköpostitse. Pidän ensimmäisen ryhmän pienenä, jotta ehdin käsitellä palautteen, eikä testaaminen maksa mitään.</p>
+
+            <p>Viesti, jonka lähetät Phlixin kohdasta <strong>Asetukset</strong> valinnalla <strong>Lähetä palautetta</strong>, tulee suoraan minulle sekä App Store -versiossa että beetassa. Kerro, mikä sinulla toimii ja mikä ei.</p>
+
+            <div class="cta-box">
+                <h3>Kokeile Kameralataus (beeta) -ominaisuutta</h3>
+                <p>Käyttöönotto-opas neuvoo vaihe vaiheelta, miten asennat apuohjelman ja muodostat parin iPhonellasi tai iPadillasi. Jos haluat kokeilla Phlixin uusia versioita, ennen kuin ne julkaistaan App Storessa, ilmoittaudu TestFlight-beetaan.</p>
+                <a href="/fi/camera-upload/" class="btn" style="margin:4px">Lue käyttöönotto-opas</a>
+                <a href="/beta/" class="btn" style="margin:4px">Ryhdy beetatestaajaksi (englanniksi)</a>
+                <p class="sub">iPhone ja iPad &middot; iOS 17 tai uudempi. Kameralataus vaatii Phlixin version 1.0.21 tai uudemman.</p>
+            </div>
+
+            <h2>Lue myös</h2>
+            <div class="related-grid">
+                <a href="/fi/blog/back-up-iphone-photos-to-plex/" class="blog-card"><span class="cat" style="color:var(--gold)">Kuvat</span><h3>Näin varmuuskopioit iPhonen kuvat Plex-palvelimelle</h3><p>Varmuuskopioi iPhonen kuvat Plex-palvelimellesi kotisi Wi-Fi-verkossa. Phlixin Kameralataus (beeta): vaatimukset, käyttöönotto, parin muodostus ja tietosuoja.</p></a>
+                <a href="/fi/camera-upload/" class="blog-card"><span class="cat" style="color:var(--gold)">Kuvat</span><h3>Kameralataus (beeta): varmuuskopioi iPhonesi kuvat omalle Plex-palvelimellesi</h3><p>Phlixin Kameralataus (beeta) varmuuskopioi iPhonesi kuvat omalle Plex-palvelimellesi kotisi Wi-Fi-verkossa. Vaatimukset, asennus, parin muodostus ja tietosuoja.</p></a>
+            </div>
+        </article>
+    </main>
+
+    <footer lang="en">
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/fi/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.</p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>
