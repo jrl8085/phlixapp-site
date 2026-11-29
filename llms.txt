@@ -12,7 +12,7 @@ A longer version of this file, with every feature, the Camera Upload setup and t
 - Website: https://phlixapp.com
 - App Store: https://apps.apple.com/app/phlix-photos/id6796820208 (App ID 6796820208)
 - Developer: Jason Loomis, an independent developer (https://apps.apple.com/us/developer/jason-loomis/id1886235299). Other software named Phlix, such as a self-hosted media server project, is not related to this app.
-- Current App Store version: 1.0.21, released November 27, 2026. Camera Upload (Beta) is in 1.0.21 and later.
+- Current App Store version: 1.0.22, released November 29, 2026. Camera Upload (Beta) is in 1.0.21 and later.
 - Camera Upload is marked Beta inside the App Store version; it needs no TestFlight. The TestFlight beta program (https://phlixapp.com/beta/) is a separate thing: new versions of the whole app before they are released.
 - Camera Upload helper: version 1.0.3, released November 26, 2026. Free; its source code is public (https://github.com/jrl8085/phlix-camera-upload). Phlix asks for an update when the helper is older than 1.0.2.
 - Platforms: iPhone and iPad, iOS and iPadOS 17 or later. A Mac with Apple silicon (macOS 14 or later) can install the iPad version; Apple lists it as designed for iPad, not verified for macOS. There is no Apple TV app and no Android version.
