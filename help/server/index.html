@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phlix can't find your server - Phlix Help</title>
+    <meta name="description" content="What to do when Phlix finds no Plex Media Server on your account, your server isn't answering, an invitation is waiting, or no Photos library is shared with you.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/help/server/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://phlixapp.com/help/server/">
+    <meta property="og:title" content="Phlix can't find your server — Phlix Help">
+    <meta property="og:description" content="No server on your account, a server that isn't answering, an invitation waiting, or no Photos library shared with you: what each means and what to do.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
+    <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Phlix can't find your server — Phlix Help">
+    <meta name="twitter:description" content="What to do when Phlix finds no server, your server isn't answering, or no Photos library is shared with you.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
+    <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <style>
+        :root { --dark-bg: #0F0F0F; --surface: #1A1A1A; --text: #F0F0F0; --text-secondary: #888888; --gold: #F0B429; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--dark-bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 700px; margin: 0 auto; padding: 60px 24px; }
+        h1 { font-size: 2rem; margin-bottom: 16px; }
+        .intro { color: var(--text-secondary); margin-bottom: 32px; }
+        h2 { font-size: 1.2rem; margin: 40px 0 12px; color: var(--gold); scroll-margin-top: 24px; }
+        p, li { color: var(--text-secondary); margin-bottom: 12px; }
+        ol, ul { padding-left: 24px; }
+        strong { color: var(--text); }
+        a { color: var(--gold); }
+        .back { display: inline-block; margin-bottom: 24px; color: var(--text-secondary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/support/" class="back">&larr; Back to Support</a>
+        <h1>Phlix can't find your server</h1>
+        <p class="intro">Phlix works with Plex Media Server: it shows the photos on a server your Plex account can reach. When it can't find one, the screen in Phlix says which of these it is. Find it below.</p>
+
+        <h2 id="no-server">"No Plex Media Server on this account"</h2>
+        <p>Plex told Phlix that the account you signed in with has no server. Phlix shows the account's name on that screen, so you can check it is the right one.</p>
+        <ul>
+            <li><strong>The server is yours:</strong> on the computer that runs it, open Plex Media Server's settings (Settings &rsaquo; General in Plex Web) and check which Plex account it is signed in to. Sign it in to the same account you use in Phlix, or tap <strong>Switch Account</strong> in Phlix and sign in with the account the server is on.</li>
+            <li><strong>You don't have a server yet:</strong> install Plex Media Server on a computer or NAS at home, sign it in with your Plex account, and add a Photos library.</li>
+            <li><strong>The server is someone else's:</strong> they have to share it with your Plex account, and you have to accept the invitation. If they haven't shared it yet, ask them to. Phlix can't tell this case apart when no invitation is waiting.</li>
+        </ul>
+        <p>Signed in to Phlix in a browser (on a Mac, for example)? The browser stays signed in to Plex. Sign out of Plex in the browser first, then tap Switch Account.</p>
+
+        <h2 id="invite">"A server invitation is waiting"</h2>
+        <p>Someone has invited your Plex account to their server, and the invitation hasn't been accepted yet. Plex lists their server for your account only after you accept.</p>
+        <ol>
+            <li>Open the invitation email from Plex and accept it. No email? Sign in at <a href="https://app.plex.tv" rel="noopener">app.plex.tv</a> with the same account and look for the pending invitation there.</li>
+            <li>Back in Phlix, tap <strong>Try Again</strong>.</li>
+        </ol>
+
+        <h2 id="offline">"Your server isn't answering"</h2>
+        <p>Your account has a server, but it didn't answer this iPhone or iPad. Usually the computer is asleep or off, or Plex Media Server isn't running.</p>
+        <ol>
+            <li>Turn on the computer or NAS that runs Plex Media Server, and wake it if it's asleep.</li>
+            <li>Check that Plex Media Server is running: open Plex Web on that computer and see that your libraries load.</li>
+            <li>In Phlix, tap <strong>Try Again</strong>.</li>
+        </ol>
+        <p>Still nothing? If you are away from home, the server needs Remote Access turned on in Plex Media Server. At home, make sure your device is on the same Wi-Fi as the server and that Local Network is on for Phlix in the Settings app. Our guide to <a href="/blog/plex-app-not-connecting/">Plex connection problems</a> goes step by step.</p>
+        <p>If the screen says <strong>"The server isn't answering"</strong>, the server is shared with you and runs on its owner's computer. Only they can turn it on, so ask them to start the computer and Plex Media Server, then tap Try Again.</p>
+
+        <h2 id="shared-library">"No Photos library is shared with you"</h2>
+        <p>You are connected to a server that belongs to someone else, but they haven't shared a Photos library with you. Phlix shows only Photos libraries.</p>
+        <ol>
+            <li>Ask the owner to share a Photos library with your Plex account. In Plex Web they open Settings &rsaquo; Manage Library Access, choose your account and tick the library.</li>
+            <li>In Phlix, tap <strong>Try Again</strong>.</li>
+        </ol>
+        <p>If the server is yours and Phlix says <strong>"Your server has no Photos library yet"</strong>, add one: in Plex, choose Add Library, pick Photos and add the folder with your photos. Our <a href="/blog/plex-photo-library-setup/">Plex photo library guide</a> walks through it.</p>
+
+        <h2>Still stuck?</h2>
+        <p>Tap <strong>Send a problem report</strong> in Phlix, or write to us from the <a href="/support/">Support page</a>.</p>
+
+        <p style="margin-top: 40px; font-size: 0.85rem;">Phlix is an independent app and is not affiliated with, endorsed, or sponsored by Plex, Inc.</p>
+    </div>
+</body>
+</html>
