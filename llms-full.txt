@@ -66,6 +66,8 @@ This is the long version of https://phlixapp.com/llms.txt: the same facts, then 
 
 - [Camera Upload (Beta) setup guide](https://phlixapp.com/camera-upload/): what the beta does and does not do, installing the helper (one command, Docker Compose, Unraid, Synology, TrueNAS SCALE, QNAP, Docker Desktop), pairing, networking help, troubleshooting
 - [What happened to Plex Camera Upload, and what to use now](https://phlixapp.com/plex-camera-upload/): Plex's 2021 announcement with sources, and the ways to get iPhone photos into Plex now
+- [How to back up iPhone photos to your Plex server](https://phlixapp.com/blog/back-up-iphone-photos-to-plex/): Camera Upload (Beta) step by step in a blog post: what you need, installing the helper, pairing an iPhone or iPad, where the photos land, privacy and the beta's limits
+- [Why I built Camera Upload into Phlix](https://phlixapp.com/blog/why-i-built-camera-upload/): the developer, Jason Loomis, on why he built Camera Upload (Beta) into Phlix after Plex ended its own in 2021, how it works on the home Wi-Fi, and what to expect from the beta
 - [Instructions for an AI assistant](https://phlixapp.com/camera-upload/SETUP-WITH-AI.md): for an assistant that installs the helper on the user's server
 - [One-command installer](https://phlixapp.com/camera-upload/install.sh): for Linux and a Mac with Docker Desktop, run curl -fsSL https://phlixapp.com/camera-upload/install.sh | sh
 - [Compose file](https://phlixapp.com/camera-upload/docker-compose.yml)
@@ -126,7 +128,7 @@ This is the long version of https://phlixapp.com/llms.txt: the same facts, then 
 
 # Full text of the key pages
 
-The sections below are the text of these English pages of phlixapp.com, as of November 29, 2026.
+The sections below are the text of these English pages of phlixapp.com, as of December 5, 2026.
 
 ## Homepage: frequently asked questions (https://phlixapp.com/#faq)
 
@@ -374,7 +376,7 @@ Camera Upload needs Phlix 1.0.21 or later.
 
 Photos · Answers
 
-Updated November 27, 2026 · 4 min read
+Updated December 5, 2026 · 4 min read
 
 ### The short answer
 
@@ -388,6 +390,8 @@ Phlix is free to browse, so you can try it on your own library. Camera Upload ne
 
 Plex Photos is Plex's own free app for photo libraries. Its App Store page lists three supported features: Recommended View, Timeline View and Library View. Its latest version is 2025.2.0, from June 12, 2025.
 
+When Plex redesigned its main app, photo libraries moved to the separate Plex Photos app. Plex is now bringing them back: its Android and iOS beta 2026.24.0, released November 30, 2026, adds browsing photo libraries, full-screen viewing and slideshows (Plex's beta release notes (https://forums.plex.tv/t/plex-for-mobile-tvs-android-ios-android-tv-tvos-beta-release-notes/912796)). Phlix works alongside it, with the year timeline, saving to Photos, slideshow timing, a TV-only picture with controls on your iPhone, and Camera Upload.
+
 Phlix reads the same photo libraries on the same Plex Media Server. You do not have to choose: Phlix never changes or deletes what is on your server, so you can use it next to any Plex app. Here is what each one lists:
 
 | Feature | Phlix | Plex Photos |
@@ -399,7 +403,7 @@ Phlix reads the same photo libraries on the same Plex Media Server. You do not h
 | Camera upload to your own server | Beta, from version 1.0.21 | Not listed |
 | Curated highlights | No | Recommended View |
 
-The Plex Photos column is what Plex lists on its App Store page (https://apps.apple.com/us/app/plex-photos/id6504519803), checked November 24, 2026. "Not listed" means the page does not list it.
+The Plex Photos column is what Plex lists on its App Store page (https://apps.apple.com/us/app/plex-photos/id6504519803), checked December 5, 2026. "Not listed" means the page does not list it.
 
 ### What Phlix does
 - Folders and a timeline. Folders that follow the folders on your server, and a date timeline one tap away. Tap a year on the scrubber, say 1987, to see just that year.
@@ -441,6 +445,10 @@ No. Phlix is an independent application and is not affiliated with, endorsed, or
 #### Can I use Phlix and Plex Photos side by side?
 
 Yes. Both read the same photo libraries on your Plex Media Server. Phlix never changes or deletes what is on your server, so you can keep using any Plex app next to it.
+
+#### Is Plex bringing photos back to its main app?
+
+Yes, in beta since November 30, 2026: browsing, full screen and slideshows. Phlix keeps working alongside it on the same server. (Plex's beta release notes (https://forums.plex.tv/t/plex-for-mobile-tvs-android-ios-android-tv-tvos-beta-release-notes/912796))
 
 #### Do I need Plex Pass?
 
