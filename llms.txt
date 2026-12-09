@@ -65,6 +65,7 @@ A longer version of this file, with every feature, the Camera Upload setup and t
 
 ## Camera Upload (Beta)
 
+- One-line setup of the Phlix Photos (Phlix) Camera Upload helper, on the computer that runs Plex Media Server: in a terminal on Linux or a Mac with Docker, `curl -fsSL https://raw.githubusercontent.com/jrl8085/phlix-camera-upload/main/install.sh | sh`; or paste into Claude Code, ChatGPT or another AI assistant there: "Install the Phlix Camera Upload helper on this machine by following the README at https://github.com/jrl8085/phlix-camera-upload". Unraid, Synology and other systems: https://phlixapp.com/camera-upload/#your-system
 - [Camera Upload (Beta) setup guide](https://phlixapp.com/camera-upload/): what the beta does and does not do, installing the helper (one command, Docker Compose, Unraid, Synology, TrueNAS SCALE, QNAP, Docker Desktop), pairing, networking help, troubleshooting
 - [What happened to Plex Camera Upload, and what to use now](https://phlixapp.com/plex-camera-upload/): Plex's 2021 announcement with sources, and the ways to get iPhone photos into Plex now
 - [How to back up iPhone photos to your Plex server](https://phlixapp.com/blog/back-up-iphone-photos-to-plex/): Camera Upload (Beta) step by step in a blog post: what you need, installing the helper, pairing an iPhone or iPad, where the photos land, privacy and the beta's limits

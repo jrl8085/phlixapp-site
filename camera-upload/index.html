@@ -142,6 +142,13 @@
         .note .share-link[hidden] { display: none; }
         .guide p.next { color: var(--text); font-weight: 600; margin: 16px 0 0; }
 
+        /* The one-line setup, first thing under the title. */
+        .quick { background: var(--surface); border: 1px solid rgba(240,180,41,0.45); border-radius: 12px; padding: 20px 24px; margin: 20px 0 24px; }
+        .quick p { margin: 0 0 10px; }
+        .quick .quick-title { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+        .quick .quick-label { color: var(--text); font-weight: 600; margin: 16px 0 6px; }
+        .quick .cmd pre { margin: 0; }
+        .quick .quick-next { margin: 16px 0 0; color: var(--text-2); font-size: 0.92rem; }
         .choice { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin: 20px 0; }
         .choice > h3 { margin: 0 0 4px; font-size: 1.15rem; }
         .choice .for { color: var(--text-3); font-size: 0.88rem; margin-bottom: 14px; }
@@ -280,7 +287,16 @@
     <article class="guide">
         <span class="category beta">Beta &middot; Setup guide</span>
         <h1>Camera Upload (Beta): back up your iPhone photos to your own Plex server</h1>
-        <p class="meta">Updated November 27, 2026 &middot; About 10 minutes to set up</p>
+        <p class="meta">Updated December 8, 2026 &middot; About 10 minutes to set up</p>
+        <div class="quick" id="one-line">
+            <p class="quick-title">Set up the helper in one line</p>
+            <p>On the computer that runs Plex Media Server, paste one of these.</p>
+            <p class="quick-label">In a terminal, on Linux or a Mac with Docker:</p>
+            <div class="cmd"><pre><code>curl -fsSL https://raw.githubusercontent.com/jrl8085/phlix-camera-upload/main/install.sh | sh</code></pre></div>
+            <p class="quick-label">Or in Claude Code, ChatGPT or another AI assistant on that computer:</p>
+            <div class="cmd"><pre><code>Install the Phlix Camera Upload helper on this machine by following the README at https://github.com/jrl8085/phlix-camera-upload</code></pre></div>
+            <p class="quick-next">Then, in Phlix, open Settings &rsaquo; Camera Upload and tap Check for the Helper. Unraid, Synology, TrueNAS, QNAP or Windows? <a href="#your-system">Find your system</a>.</p>
+        </div>
         <div class="note phone-only" id="on-your-device">
             <p><strong>On your iPhone or iPad?</strong> Step 1 is done on your server: open <strong>phlixapp.com/camera-upload</strong> on a computer to copy the commands. Helper installed already? Go to <a href="#connect">Step 2: Connect your iPhone</a>. Something not working? See <a href="#troubleshooting">Troubleshooting</a>.</p>
             <button type="button" class="share-link" hidden>Send this page to your computer</button>

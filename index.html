@@ -765,6 +765,17 @@
         }
         .hero-links { margin-top: 18px; font-size: 0.95rem; }
         .hero-links a { margin: 0 10px; white-space: nowrap; }
+        /* The helper's one-line setup, with Copy buttons. */
+        .one-line { max-width: 760px; margin: 0 auto 40px; background: var(--surface); border: 1px solid rgba(240,180,41,0.45); border-radius: 14px; padding: 24px 28px; }
+        .one-line h3 { font-size: 1.25rem; margin-bottom: 6px; }
+        .one-line p { color: var(--text-2); font-size: 0.95rem; }
+        .one-line .ol-label { color: var(--text); font-weight: 600; margin: 16px 0 6px; }
+        .ol-cmd { display: flex; align-items: flex-start; gap: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+        .ol-cmd code { flex: 1; font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.85rem; line-height: 1.6; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+        .ol-cmd button { flex: none; min-height: 32px; padding: 0 14px; font: inherit; font-size: 0.85rem; font-weight: 600; color: #000; background: var(--gold); border: 0; border-radius: 6px; cursor: pointer; }
+        .ol-cmd button.done { background: var(--check); color: #fff; }
+        .one-line .ol-more { margin-top: 16px; font-size: 0.9rem; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         .cu-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
         .cu-steps .dev-card .num {
             display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center;
@@ -837,7 +848,7 @@
                 <p class="lead-2"><strong>And the other way round:</strong> Phlix downloads the photos and videos on your Plex server straight to your iPhone, into the Photos app or an album you choose. Plus a date timeline for your whole library, and slideshows on your TV. Phlix is an independent app that works with Plex Media Server.</p>
                 <a href="https://apps.apple.com/app/phlix-photos/id6796820208?ppid=ac65ec1b-2558-4773-9352-ad5f5355c4b8" class="cta-btn">Download Free on the App Store</a>
                 <p class="cta-sub">Camera Upload needs Phlix 1.0.21 or later.<br>Free to browse forever. Pro from $6.99/yr. Try Pro free for 14 days, no subscription required.</p>
-                <p class="hero-links"><a href="#camera-upload">How Camera Upload works</a> <a href="/camera-upload/">Setup guide</a> <a href="/plex-camera-upload/">What happened to Plex's Camera Upload?</a></p>
+                <p class="hero-links"><a href="#one-line-setup">Set up in one line</a> <a href="#camera-upload">How Camera Upload works</a> <a href="/camera-upload/">Setup guide</a> <a href="/plex-camera-upload/">What happened to Plex's Camera Upload?</a></p>
             </div>
         </section>
 
@@ -870,6 +881,16 @@
             <div class="wrap">
                 <h2 class="section-title">Camera Upload (Beta): your camera roll, in your Plex library</h2>
                 <p class="section-sub">Plex announced in March 2021 that it was ending its own Camera Upload. Phlix brings the idea back for iPhone and iPad: your photos go from your phone to your own server, and to no one else.</p>
+                <div class="one-line" id="one-line-setup">
+                    <h3>Set up the helper in one line</h3>
+                    <p>On the computer that runs Plex Media Server, paste one of these.</p>
+                    <p class="ol-label">In a terminal, on Linux or a Mac with Docker:</p>
+                    <div class="ol-cmd"><code id="ol-installer">curl -fsSL https://raw.githubusercontent.com/jrl8085/phlix-camera-upload/main/install.sh | sh</code><button type="button" data-copy="ol-installer" hidden>Copy</button></div>
+                    <p class="ol-label">Or in Claude Code, ChatGPT or another AI assistant on that computer:</p>
+                    <div class="ol-cmd"><code id="ol-ai">Install the Phlix Camera Upload helper on this machine by following the README at https://github.com/jrl8085/phlix-camera-upload</code><button type="button" data-copy="ol-ai" hidden>Copy</button></div>
+                    <p class="ol-more">Then, in Phlix, open Settings &rsaquo; Camera Upload. Unraid, Synology or another system? <a href="/camera-upload/">The Camera Upload setup guide</a> has every step.</p>
+                    <p class="vh" role="status" id="ol-status"></p>
+                </div>
                 <div class="cu-steps">
                     <div class="dev-card">
                         <span class="num">1</span>
@@ -1281,6 +1302,29 @@
             if (menu.hidePopover) { try { menu.hidePopover(); } catch (error) { /* already closed */ } }
         });
     });
+    </script>
+
+    <!-- Copy buttons on the helper's one-line setup. Without a clipboard they stay hidden,
+         and a tap on the text selects all of it. -->
+    <script>
+    (function () {
+        if (!navigator.clipboard) { return; }
+        var status = document.getElementById('ol-status');
+        document.querySelectorAll('.ol-cmd button[data-copy]').forEach(function (button) {
+            var code = document.getElementById(button.getAttribute('data-copy'));
+            if (!code) { return; }
+            button.hidden = false;
+            button.setAttribute('aria-describedby', code.id);
+            button.addEventListener('click', function () {
+                navigator.clipboard.writeText(code.textContent).then(function () {
+                    button.textContent = 'Copied';
+                    button.className = 'done';
+                    if (status) { status.textContent = 'Copied.'; }
+                    setTimeout(function () { button.textContent = 'Copy'; button.className = ''; if (status) { status.textContent = ''; } }, 1600);
+                });
+            });
+        });
+    })();
     </script>
 
     <!-- GA4: Track App Store download button clicks -->
