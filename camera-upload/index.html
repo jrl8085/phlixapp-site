@@ -289,6 +289,7 @@
         <span class="category beta">Beta &middot; Setup guide</span>
         <h1>Camera Upload (Beta): back up your iPhone photos to your own Plex server</h1>
         <p class="meta">Updated December 8, 2026 &middot; About 10 minutes to set up</p>
+        <p class="docker-first" id="docker-first" style="margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(240,180,41,0.10);border-radius:0 8px 8px 0;line-height:1.6"><strong>Before you start: <a href="https://docs.docker.com/desktop/">install Docker Desktop</a></strong> (Mac and Windows). <a href="https://docs.docker.com/engine/install/">On Linux, install Docker Engine</a>. The installer checks for Docker but does not install it, so Docker has to be installed and running first.</p>
         <div class="quick" id="one-line">
             <p class="quick-title">Set up the helper in one line</p>
             <p>On the computer that runs Plex Media Server, paste one of these.</p>
@@ -419,7 +420,7 @@
             <p class="for">For a Linux computer or server, and for a Mac with Docker Desktop. Not for Windows, Unraid, TrueNAS SCALE or QNAP: find your system in the list above.</p>
             <p>Paste this into a terminal on your server:</p>
             <div class="cmd"><pre><code>curl -fsSL https://phlixapp.com/camera-upload/install.sh | sh</code></pre></div>
-            <p>The installer checks Docker and asks for your upload folder. It writes the Compose file, <code>docker-compose.yml</code>, into a new folder named <code>phlix-camera-upload</code> in your home folder. The Compose file is a small text file that tells Docker how to run the helper. Then the installer starts the helper and runs its check. When all is well, it prints <code>Phlix Camera Upload is running.</code> and, under that, a line that starts with <code>Status page:</code> with the address of the helper's status page.</p>
+            <p>The installer checks Docker, but does not install it: Docker has to be installed and running first (see <a href="#get-docker">Docker on your system</a>). Then it asks for your upload folder. It writes the Compose file, <code>docker-compose.yml</code>, into a new folder named <code>phlix-camera-upload</code> in your home folder. The Compose file is a small text file that tells Docker how to run the helper. Then the installer starts the helper and runs its check. When all is well, it prints <code>Phlix Camera Upload is running.</code> and, under that, a line that starts with <code>Status page:</code> with the address of the helper's status page.</p>
             <p>It never uses <code>sudo</code>, never changes Plex and never deletes a photo. You can <a href="/camera-upload/install.sh">read the script</a> before you run it (if your browser saves it instead of showing it, <a href="https://github.com/jrl8085/phlix-camera-upload/blob/main/install.sh">read it on GitHub</a>), and try it first with <code>--dry-run</code>, which changes nothing:</p>
             <div class="cmd"><pre><code>curl -fsSL https://phlixapp.com/camera-upload/install.sh | sh -s -- --dry-run</code></pre></div>
             <details>
