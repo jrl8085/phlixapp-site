@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plex vs Immich for Family Photos: Which Should You Use? | Phlix Blog</title>
+    <meta name="description" content="Plex or Immich for your family photos? An honest look at backup, face search, setup and everyday viewing, plus how to run both on the same photo folders.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/blog/plex-vs-immich/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/blog/plex-vs-immich/">
+    <meta property="og:title" content="Plex vs Immich for Family Photos: Which Should You Use?">
+    <meta property="og:description" content="Plex or Immich for your family photos? An honest look at backup, face search, setup and everyday viewing, plus how to run both on the same photo folders.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plex vs Immich for Family Photos: Which Should You Use?">
+    <meta name="twitter:description" content="Plex or Immich for your family photos? An honest look at backup, face search, setup and everyday viewing, plus how to run both on the same photo folders.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
+    <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Article", "headline": "Plex vs Immich for Family Photos: Which Should You Use?", "description": "Plex or Immich for your family photos? An honest look at backup, face search, setup and everyday viewing, plus how to run both on the same photo folders.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Person", "@id": "https://phlixapp.com/#developer", "name": "Jason Loomis", "sameAs": ["https://apps.apple.com/us/developer/jason-loomis/id1886235299", "https://github.com/jrl8085"]}, "publisher": {"@type": "Organization", "name": "Phlix", "url": "https://phlixapp.com"}, "mainEntityOfPage": "https://phlixapp.com/blog/plex-vs-immich/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://phlixapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://phlixapp.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Plex vs Immich for Family Photos", "item": "https://phlixapp.com/blog/plex-vs-immich/"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is Immich better than Plex for photos?", "acceptedAnswer": {"@type": "Answer", "text": "For phone backup, face grouping and smart search, yes. For people who already run Plex and want folder browsing and TV slideshows, Plex is simpler."}}, {"@type": "Question", "name": "Can I use Immich and Plex at the same time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Point Plex at your photo folders and add the same folders to Immich as an External Library."}}, {"@type": "Question", "name": "Is Immich free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is open source under the AGPL v3 license, with an optional purchase to support the project."}}, {"@type": "Question", "name": "What hardware does Immich need?", "acceptedAnswer": {"@type": "Answer", "text": "Immich recommends Linux, at least 6 GB of RAM (8 GB recommended), 2 to 4 CPU cores, and its database on a local SSD."}}, {"@type": "Question", "name": "Can Plex back up my iPhone photos?", "acceptedAnswer": {"@type": "Answer", "text": "Plex removed Camera Upload from its own apps in 2021. Phlix Camera Upload backs up an iPhone or iPad to your Plex server on home Wi-Fi."}}]}
+    </script>
+    <script src="/ph.js" defer></script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <div class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Plex vs Immich for Family Photos</div>
+
+    <article>
+        <span class="category comparison">Comparison</span>
+        <h1>Plex vs Immich for Family Photos: Which Should You Use?</h1>
+        <p class="meta">By Jason Loomis &middot; December 13, 2026 &middot; 3 min read</p>
+
+        <p>If you already run Plex for movies, it is tempting to put your family photos there too. Then someone on a forum says "just use Immich." Both are good. They are built for different jobs.</p>
+
+        <h2>The short answer</h2>
+
+        <ul>
+            <li><strong>Choose Immich</strong> if you want a full Google Photos replacement: automatic phone backup, face grouping, search by what is in a photo, a map and memories.</li>
+            <li><strong>Choose Plex</strong> if you already have Plex Media Server, your photos are organized in folders, and you mostly want to browse them and show them on the TV.</li>
+            <li><strong>Use both</strong> if you want Immich's search and Plex's TV apps. Immich can read an existing folder as an External Library, so both can read the same photos without copying them.</li>
+        </ul>
+
+        <figure style="margin:28px 0;text-align:center"><svg viewBox="0 0 640 240" role="img" aria-label="One photo folder read by both Plex and Immich" style="width:100%;max-width:640px;height:auto"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs><rect x="220" y="20" width="200" height="56" rx="10" fill="rgba(240,180,41,0.12)" stroke="#F0B429" stroke-width="1.5"/><text x="320.0" y="44.0" text-anchor="middle" fill="#F0B429" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">Your photo folders</text><text x="320.0" y="62.0" text-anchor="middle" fill="#F0B429" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">on the server</text><rect x="60" y="170" width="180" height="56" rx="10" fill="#1A1A1A" stroke="#444" stroke-width="1.5"/><text x="150.0" y="194.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">Plex Media Server</text><text x="150.0" y="212.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">photo library</text><rect x="400" y="170" width="180" height="56" rx="10" fill="#1A1A1A" stroke="#444" stroke-width="1.5"/><text x="490.0" y="194.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">Immich</text><text x="490.0" y="212.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">External Library</text><line x1="290" y1="76" x2="170" y2="170" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/><line x1="350" y1="76" x2="470" y2="170" stroke="#8a8a8a" stroke-width="1.5" marker-end="url(#arrow)"/></svg><figcaption style="color:var(--text-3);font-size:0.85rem;margin-top:8px">Both read the same folder: no copies, and each app keeps its own index.</figcaption></figure>
+
+        <h2>What Immich does well</h2>
+
+        <p>Immich is a free, open-source photo server (AGPL v3 license). Its feature list includes a mobile app with backup, facial recognition, smart search, a map, memories, shared albums, partner sharing, RAW support and external libraries. It is under active development.</p>
+
+        <p>The trade-off is setup. Immich runs in Docker with Docker Compose and recommends a Linux 64-bit system, at least 6 GB of RAM (8 GB recommended) and 2 to 4 CPU cores. Its database should live on local SSD storage, never on a network share. That is fine for a home server, and harder on a small NAS (see <a href="/blog/best-nas-for-plex/">the best NAS for Plex</a>).</p>
+
+        <h2>What Plex does well</h2>
+
+        <ul>
+            <li><strong>You may already have it.</strong> A photo library is one more library type on the server you already run.</li>
+            <li><strong>It shows your folders as you made them.</strong> If you organized photos by year or event, Plex keeps that.</li>
+            <li><strong>TV apps.</strong> Plex runs on most TVs and streaming boxes, which makes slideshows on the big screen easy.</li>
+            <li><strong>Sharing with family</strong> uses the Plex accounts they may already have for movies.</li>
+        </ul>
+
+        <p>Where Plex is weaker: no face grouping, no search by what is in a photo, HEIC support that iPhone owners keep asking about, and a mobile photo experience in flux. Photos left the main Plex app in 2025, and Plex's November 30, 2026 beta is bringing them back.</p>
+
+        <h2>Side by side</h2>
+
+        <ul>
+            <li><strong>Phone backup:</strong> Immich has it built in. Plex removed Camera Upload from its own apps in 2021. <a href="/plex-camera-upload/">Phlix Camera Upload</a> backs up an iPhone or iPad to a Plex server on home Wi-Fi with a small free Docker helper (<a href="/blog/back-up-iphone-photos-to-plex/">how to back up iPhone photos to Plex</a>).</li>
+            <li><strong>Face grouping and smart search:</strong> Immich yes. Plex no.</li>
+            <li><strong>Folder browsing:</strong> both.</li>
+            <li><strong>Timeline by date:</strong> both.</li>
+            <li><strong>TV apps:</strong> Plex has many. Immich supports casting.</li>
+            <li><strong>Setup:</strong> Plex is a desktop installer or a Docker container (<a href="/blog/plex-docker-setup/">Plex in Docker</a>). Immich is Docker Compose with more memory needed.</li>
+            <li><strong>Cost:</strong> Immich is free with an optional purchase to support the project. Plex Media Server is free, and Plex Pass is optional.</li>
+        </ul>
+
+        <h2>Where Phlix fits</h2>
+
+        <p>Phlix is an iPhone and iPad photo app that works with Plex Media Server. If you choose Plex for photos, Phlix gives you a fast <a href="/features/timeline/">timeline</a> built for libraries over 100,000 photos, slideshows on your phone or TV, Save to Photos, and Camera Upload. Browsing is free with no ads. Phlix does not do face grouping or smart search, and we don't plan to pretend it does: if those matter most, Immich is the better tool, and you can still run both on the same folders.</p>
+
+        <h2>Questions</h2>
+
+        <h3>Is Immich better than Plex for photos?</h3>
+
+        <p>For phone backup, face grouping and smart search, yes. For people who already run Plex and want folder browsing and TV slideshows, Plex is simpler.</p>
+
+        <h3>Can I use Immich and Plex at the same time?</h3>
+
+        <p>Yes. Point Plex at your photo folders and add the same folders to Immich as an External Library.</p>
+
+        <h3>Is Immich free?</h3>
+
+        <p>Yes, it is open source under the AGPL v3 license, with an optional purchase to support the project.</p>
+
+        <h3>What hardware does Immich need?</h3>
+
+        <p>Immich recommends Linux, at least 6 GB of RAM (8 GB recommended), 2 to 4 CPU cores, and its database on a local SSD.</p>
+
+        <h3>Can Plex back up my iPhone photos?</h3>
+
+        <p>Plex removed Camera Upload from its own apps in 2021. Phlix Camera Upload backs up an iPhone or iPad to your Plex server on home Wi-Fi.</p>
+
+        <div class="cta-box">
+            <h3>Phlix — A Photo App That Works with Plex Media Server</h3>
+            <p>A timeline of every photo on your server, slideshows on your phone or TV, saves to the Photos app and Camera Upload (Beta) on your home Wi-Fi. Free to browse, no ads.</p>
+            <a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="btn">Download Phlix Free</a>
+            <p class="sub">iOS 17+ &middot; Works with any Plex Media Server</p>
+        </div>
+    </article>
+
+    <section class="related">
+        <h2>Related Articles</h2>
+        <div class="related-grid">
+            <a href="/blog/plex-photos-vs-apple-google/" class="related-card"><h3>Plex Photos vs Apple Photos vs Google Photos</h3><p>Storage, privacy and cost compared.</p></a>
+            <a href="/blog/plex-vs-apple-photos/" class="related-card"><h3>Plex Photos vs Apple Photos</h3><p>A self-hosted library next to iCloud.</p></a>
+            <a href="/blog/back-up-iphone-photos-to-plex/" class="related-card"><h3>How to Back Up iPhone Photos to Your Plex Server</h3><p>Camera Upload (Beta) in Phlix, step by step.</p></a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">
+            Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>
+            Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.
+        </p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>

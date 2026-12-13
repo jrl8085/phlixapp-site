@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plex Photos in the Wrong Order? How to Fix Dates on Your Photo Timeline | Phlix Blog</title>
+    <meta name="description" content="Photos from 2013 showing up in 2024? Here&#x27;s why Plex puts photos on the wrong date and how to fix the dates in your files so every app shows them right.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://phlixapp.com/blog/plex-photo-timeline-wrong-dates/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://phlixapp.com/blog/plex-photo-timeline-wrong-dates/">
+    <meta property="og:title" content="Plex Photos in the Wrong Order? How to Fix Dates on Your Photo Timeline">
+    <meta property="og:description" content="Photos from 2013 showing up in 2024? Here&#x27;s why Plex puts photos on the wrong date and how to fix the dates in your files so every app shows them right.">
+    <meta property="og:site_name" content="Phlix">
+    <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plex Photos in the Wrong Order? How to Fix Dates on Your Photo Timeline">
+    <meta name="twitter:description" content="Photos from 2013 showing up in 2024? Here&#x27;s why Plex puts photos on the wrong date and how to fix the dates in your files so every app shows them right.">
+    <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
+    <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
+    <meta name="apple-itunes-app" content="app-id=6796820208">
+    <link rel="stylesheet" href="/blog/style.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Article", "headline": "Plex Photos in the Wrong Order? How to Fix Dates on Your Photo Timeline", "description": "Photos from 2013 showing up in 2024? Here's why Plex puts photos on the wrong date and how to fix the dates in your files so every app shows them right.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Person", "@id": "https://phlixapp.com/#developer", "name": "Jason Loomis", "sameAs": ["https://apps.apple.com/us/developer/jason-loomis/id1886235299", "https://github.com/jrl8085"]}, "publisher": {"@type": "Organization", "name": "Phlix", "url": "https://phlixapp.com"}, "mainEntityOfPage": "https://phlixapp.com/blog/plex-photo-timeline-wrong-dates/"}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://phlixapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://phlixapp.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Plex Photos in the Wrong Order?", "item": "https://phlixapp.com/blog/plex-photo-timeline-wrong-dates/"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Why are my Plex photos in the wrong order?", "acceptedAnswer": {"@type": "Answer", "text": "Plex sorts by the date stored in each file. Files with a missing or wrong date taken land on the wrong day."}}, {"@type": "Question", "name": "Why do some Plex photos show 1900?", "acceptedAnswer": {"@type": "Answer", "text": "The file has no usable date, or a camera clock was never set. Add the date with a tool like ExifTool and refresh the library."}}, {"@type": "Question", "name": "How do I fix Google Takeout photo dates for Plex?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the dates from Takeout's .json files back into the photos with ExifTool, then refresh metadata in Plex."}}, {"@type": "Question", "name": "Can I edit a photo's date in Plex?", "acceptedAnswer": {"@type": "Answer", "text": "Plex reads dates from your files. Fix the date in the file and refresh, so every app shows it right."}}, {"@type": "Question", "name": "Does Phlix fix photo dates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Phlix shows the dates your Plex server has and never changes files on your server."}}]}
+    </script>
+    <script src="/ph.js" defer></script>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main"><div class="nav-inner"><a href="/" class="nav-logo grad-text">PHLIX</a><button type="button" class="menu-btn" popovertarget="site-links" aria-label="Menu">&#9776;</button><div class="nav-links" id="site-links" popover><a href="/features/">Features</a><a href="/camera-upload/">Camera Upload</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="nav-cta">Download Free</a></div></div></nav>
+
+    <div class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Plex Photos in the Wrong Order?</div>
+
+    <article>
+        <span class="category troubleshooting">Troubleshooting</span>
+        <h1>Plex Photos in the Wrong Order? How to Fix Dates on Your Photo Timeline</h1>
+        <p class="meta">By Jason Loomis &middot; December 13, 2026 &middot; 3 min read</p>
+
+        <p>You scroll your Plex timeline and a photo from 2013 sits next to last month's photos. Or a batch of pictures lands on January 1, 1900. This is one of the most-asked Plex photo questions, and most forum threads about it closed with no answer.</p>
+
+        <h2>Why it happens</h2>
+
+        <p>Plex builds the timeline from the date stored in each file. For photos, that is the "date taken" saved inside the file by the camera (EXIF). When a file has no date taken, or a wrong one, the photo lands on whatever date is left, often the day the file was copied or the date it was added.</p>
+
+        <figure style="margin:28px 0;text-align:center"><svg viewBox="0 0 640 225" role="img" aria-label="A photo&#x27;s date taken inside the file next to the copy date on the file system" style="width:100%;max-width:640px;height:auto"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs><rect x="20" y="30" width="290" height="150" rx="10" fill="rgba(240,180,41,0.12)" stroke="#F0B429" stroke-width="1.5"/><text x="165.0" y="83.0" text-anchor="middle" fill="#F0B429" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">IMG_1234.jpg</text><text x="165.0" y="101.0" text-anchor="middle" fill="#F0B429" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14"></text><text x="165.0" y="119.0" text-anchor="middle" fill="#F0B429" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">Inside the file (EXIF):</text><text x="165.0" y="137.0" text-anchor="middle" fill="#F0B429" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">Date taken 2013-07-04 14:02</text><rect x="330" y="30" width="290" height="150" rx="10" fill="#1A1A1A" stroke="#444" stroke-width="1.5"/><text x="475.0" y="83.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">On the file system:</text><text x="475.0" y="101.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14"></text><text x="475.0" y="119.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">Date created / modified</text><text x="475.0" y="137.0" text-anchor="middle" fill="#F0F0F0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14">2024-11-20 09:15</text><text x="165" y="210" text-anchor="middle" fill="#F0B429" font-family="-apple-system, sans-serif" font-size="13">What Plex uses when it is there</text><text x="475" y="210" text-anchor="middle" fill="#8a8a8a" font-family="-apple-system, sans-serif" font-size="13">What is left when it is not</text></svg><figcaption style="color:var(--text-3);font-size:0.85rem;margin-top:8px">The date taken lives inside the photo. When it is missing, a photo lands on the day the file was copied.</figcaption></figure>
+
+        <p>The usual causes:</p>
+
+        <ul>
+            <li><strong>Google Takeout exports.</strong> Takeout puts dates in separate .json files next to the photos, and some exported photos lack the date inside the file.</li>
+            <li><strong>Screenshots, edited and messaging-app photos.</strong> Apps often save images without the original date taken.</li>
+            <li><strong>Scanned photos.</strong> A scan is dated the day you scanned it.</li>
+            <li><strong>Videos.</strong> Videos store their date differently from photos, and some show the copy date.</li>
+            <li><strong>A wrong camera clock.</strong> Old cameras that were never set show 2000 or 1900.</li>
+        </ul>
+
+        <h2>Step 1: Check the date inside the file</h2>
+
+        <p>On a Mac, open the photo in Preview and choose Tools &gt; Show Inspector, then the EXIF tab. On Windows, right-click &gt; Properties &gt; Details and look at "Date taken". If it is missing or wrong, the file is the problem, not Plex.</p>
+
+        <h2>Step 2: Fix the dates</h2>
+
+        <p><strong>ExifTool</strong> (free, Mac, Windows and Linux) is the standard tool. Back up the folder first.</p>
+
+        <ul>
+            <li>Copy a Google Takeout date back into the photos: <code>exiftool -tagsfromfile %d/%F.json "-DateTimeOriginal&lt;PhotoTakenTimeTimestamp" -d %s -ext jpg -overwrite_original -r &lt;folder&gt;</code> (Takeout's .json names vary, so test on a few files first).</li>
+            <li>Set a date on scans: <code>exiftool "-DateTimeOriginal=1998:07:04 12:00:00" -overwrite_original &lt;file&gt;</code></li>
+            <li>Shift a camera with a wrong clock by 1 year: <code>exiftool "-AllDates+=1:0:0 0:0:0" -overwrite_original &lt;folder&gt;</code></li>
+        </ul>
+
+        <h2>Step 3: Have Plex read the new dates</h2>
+
+        <p>In Plex Web, open the photo library's three-dot menu, then Manage Library &gt; Refresh All Metadata. A refresh rereads the files. Large libraries take a while (see <a href="/blog/plex-metadata-wrong/">when Plex metadata is wrong</a>).</p>
+
+        <h2>Step 4: Check the timeline</h2>
+
+        <p>Scroll to the years that were wrong. Phlix's <a href="/features/timeline/">Timeline</a> shows the same dates your server has, with a year scrubber to jump straight there, so it is a quick way to check a large library from your phone (<a href="/blog/browse-large-plex-photo-library/">browsing 100,000+ photos</a>).</p>
+
+        <p>To keep new photos in order, set up the library as in <a href="/blog/plex-photo-library-setup/">How to Set Up a Plex Photo Library</a> and <a href="/blog/organize-media-library-plex/">How to Organize Your Media Library for Plex</a>.</p>
+
+        <h2>Questions</h2>
+
+        <h3>Why are my Plex photos in the wrong order?</h3>
+
+        <p>Plex sorts by the date stored in each file. Files with a missing or wrong date taken land on the wrong day.</p>
+
+        <h3>Why do some Plex photos show 1900?</h3>
+
+        <p>The file has no usable date, or a camera clock was never set. Add the date with a tool like ExifTool and refresh the library.</p>
+
+        <h3>How do I fix Google Takeout photo dates for Plex?</h3>
+
+        <p>Copy the dates from Takeout&#x27;s .json files back into the photos with ExifTool, then refresh metadata in Plex.</p>
+
+        <h3>Can I edit a photo&#x27;s date in Plex?</h3>
+
+        <p>Plex reads dates from your files. Fix the date in the file and refresh, so every app shows it right.</p>
+
+        <h3>Does Phlix fix photo dates?</h3>
+
+        <p>No. Phlix shows the dates your Plex server has and never changes files on your server.</p>
+
+        <div class="cta-box">
+            <h3>Phlix — A Photo App That Works with Plex Media Server</h3>
+            <p>A timeline of every photo on your server, slideshows on your phone or TV, saves to the Photos app and Camera Upload (Beta) on your home Wi-Fi. Free to browse, no ads.</p>
+            <a href="https://apps.apple.com/app/phlix-photos/id6796820208" class="btn">Download Phlix Free</a>
+            <p class="sub">iOS 17+ &middot; Works with any Plex Media Server</p>
+        </div>
+    </article>
+
+    <section class="related">
+        <h2>Related Articles</h2>
+        <div class="related-grid">
+            <a href="/blog/plex-photo-library-setup/" class="related-card"><h3>How to Set Up a Plex Photo Library</h3><p>Folder structure, metadata and EXIF for Plex photos.</p></a>
+            <a href="/blog/plex-metadata-wrong/" class="related-card"><h3>Plex Metadata Wrong? How to Fix Incorrect Matches</h3><p>Refreshing and fixing what Plex shows.</p></a>
+            <a href="/blog/browse-large-plex-photo-library/" class="related-card"><h3>How to Browse 100,000+ Photos on Plex Without Lag</h3><p>Performance tips for big photo libraries.</p></a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/features/">Features</a>
+            <a href="/camera-upload/">Camera Upload (Beta)</a>
+            <a href="/features/save-to-photos/">Save to Photos</a>
+            <a href="/features/timeline/">Timeline</a>
+            <a href="/features/slideshows/">Slideshows</a>
+            <a href="/features/browse-and-search/">Browse and Search</a>
+            <a href="/blog/">Blog</a>
+            <a href="/beta/">Test new versions</a>
+            <a href="/support/">Support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+        </div>
+        <p class="trademark">
+            Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc.<br>
+            Plex, the Plex Play logo, and Plex Media Server are trademarks of Plex GmbH and used under a license.
+        </p>
+        <p class="copyright">&copy; 2026 Phlix. All rights reserved.</p>
+    </footer>
+    <script src="/blog/track.js" defer></script>
+</body>
+</html>
