@@ -104,8 +104,7 @@ This is the long version of https://phlixapp.com/llms.txt: the same facts, then 
 - [Download photos from your Plex server to iPhone](https://phlixapp.com/blog/download-plex-photos-iphone/): the Plex web app, a computer, and saving with Phlix
 - [Browse and view your Plex photos on iPhone](https://phlixapp.com/blog/plex-photo-viewer-iphone/): Plex's own apps and independent apps that work with Plex Media Server
 - [Plex Photos vs Apple Photos](https://phlixapp.com/blog/plex-vs-apple-photos/): a self-hosted library next to iCloud, and getting new phone photos onto the server
-- [Plex photos vs Apple Photos vs Google Photos](https://phlixapp.com/blog/plex-photos-vs-apple-google/): storage, privacy and cost compared
-- [Stream Plex photos to your TV](https://phlixapp.com/blog/plex-airplay-photos-tv/): Screen Mirroring and HDMI
+- [Stream Plex photos to your TV](https://phlixapp.com/blog/plex-airplay-slideshow/): Screen Mirroring and HDMI
 - [How to back up your Plex server](https://phlixapp.com/blog/backup-plex-server/): the database, metadata and settings
 
 ## Optional
