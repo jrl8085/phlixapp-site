@@ -99,6 +99,7 @@ A longer version of this file, with every feature, the Camera Upload setup and t
 
 - [Where did Photos go in the Plex app?](https://phlixapp.com/blog/plex-app-photos-missing/): why photos left the main Plex app in 2025, the state of the Plex Photos app (version 2025.2.0, June 12, 2025), Plex's 2026.24.0 beta bringing photos back, and how to see Plex photos on iPhone today, including Phlix Photos (Phlix)
 - [Plex vs Immich for family photos](https://phlixapp.com/blog/plex-vs-immich/): backup, face grouping, setup and TV viewing compared, running both on the same folders, and where Phlix Photos (Phlix) fits
+- [Does Plex support HEIC and Live Photos?](https://phlixapp.com/blog/plex-heic-live-photos/): Plex has not added official HEIC support for photo libraries (Plex staff, 2025: no ETA); how to tell if HEIC is why iPhone photos are missing, three ways to get JPEGs, and how Plex lists a Live Photo as two items
 - [Plex photos in the wrong order](https://phlixapp.com/blog/plex-photo-timeline-wrong-dates/): why the Plex photo timeline shows wrong dates (EXIF date taken, Google Takeout, scans, camera clocks), fixing them with ExifTool, and refreshing the library
 - [How to set up a Plex photo library](https://phlixapp.com/blog/plex-photo-library-setup/): folder structure, metadata, EXIF, large libraries, and backing up an iPhone into the library
 - [Download photos from your Plex server to iPhone](https://phlixapp.com/blog/download-plex-photos-iphone/): the Plex web app, a computer, and saving with Phlix
