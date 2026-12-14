@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Set Up Multiple Users on Plex — Profiles and Permissions | Phlix Blog</title>
-    <meta name="description" content="Set up multiple users on Plex with managed users, Plex Home or friend sharing. Each person gets their own watch history, and you choose what they can see.">
+    <title>Plex Home and Managed Users: A Profile for Everyone in Your Household | Phlix Blog</title>
+    <meta name="description" content="Give everyone in your household their own Plex profile with Plex Home and managed users: separate watch history and On Deck, PIN protection, and per-profile library access.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://phlixapp.com/blog/plex-multiple-users-setup/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://phlixapp.com/blog/plex-multiple-users-setup/">
-    <meta property="og:title" content="How to Set Up Multiple Users on Plex — Profiles and Permissions">
-    <meta property="og:description" content="Set up multiple users on Plex with managed users, Plex Home or friend sharing. Each person gets their own watch history, and you choose what they can see.">
+    <meta property="og:title" content="Plex Home and Managed Users: A Profile for Everyone in Your Household">
+    <meta property="og:description" content="Give everyone in your household their own Plex profile with Plex Home and managed users: separate watch history and On Deck, PIN protection, and per-profile library access.">
     <meta property="og:site_name" content="Phlix">
     <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Set Up Multiple Users on Plex — Profiles and Permissions">
-    <meta name="twitter:description" content="Set up multiple users on Plex with managed users, Plex Home or friend sharing. Each person gets their own watch history, and you choose what they can see.">
+    <meta name="twitter:title" content="Plex Home and Managed Users: A Profile for Everyone in Your Household">
+    <meta name="twitter:description" content="Give everyone in your household their own Plex profile with Plex Home and managed users: separate watch history and On Deck, PIN protection, and per-profile library access.">
     <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="apple-itunes-app" content="app-id=6796820208">
@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Set Up Multiple Users on Plex — Profiles and Permissions","description":"Set up multiple users on Plex with managed users, Plex Home or friend sharing. Each person gets their own watch history, and you choose what they can see.","datePublished":"2026-09-01","dateModified":"2026-11-24","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-multiple-users-setup/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"Plex Home and Managed Users: A Profile for Everyone in Your Household","description":"Give everyone in your household their own Plex profile with Plex Home and managed users: separate watch history and On Deck, PIN protection, and per-profile library access.","datePublished":"2026-09-01","dateModified":"2026-12-14","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-multiple-users-setup/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Set Up Multiple Users on Plex","item":"https://phlixapp.com/blog/plex-multiple-users-setup/"}]}
@@ -43,10 +43,12 @@
 
     <article>
         <span class="category getting-started">Getting Started</span>
-        <h1>How to Set Up Multiple Users on Plex — Profiles and Permissions</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated November 24, 2026 &middot; 9 min read</p>
+        <h1>Plex Home and Managed Users: A Profile for Everyone in Your Household</h1>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 14, 2026 &middot; 9 min read</p>
 
         <p>If more than one person uses your Plex server, setting up individual user accounts is essential. Without separate profiles, everyone shares the same watch history, On Deck queue, and recommendations. One person's horror movie marathon influences everyone else's suggestions. Plex offers several types of user accounts to handle different scenarios, from family members in the same household to friends accessing your server remotely. This guide explains each type and walks through configuration.</p>
+
+        <p>This guide is about profiles for the people you live with. To give friends or relatives elsewhere access to your libraries, see <a href="/blog/share-plex-library/">how to share your Plex library with friends and family</a>.</p>
 
         <h2>Types of Plex Users</h2>
 

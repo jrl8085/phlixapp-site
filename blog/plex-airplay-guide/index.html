@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Use Plex with AirPlay — Complete Guide | Phlix Blog</title>
-    <meta name="description" content="Stream Plex content to Apple TV and AirPlay-compatible displays. AirPlay vs native app, Screen Mirroring with Phlix, and troubleshooting.">
+    <title>Plex and AirPlay: When to AirPlay and When to Use the Plex App on Your TV | Phlix Blog</title>
+    <meta name="description" content="When to AirPlay Plex movies, shows and music from an iPhone, iPad or Mac, when the Plex app on your TV is the better choice, audio limits, and fixes for AirPlay problems.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://phlixapp.com/blog/plex-airplay-guide/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://phlixapp.com/blog/plex-airplay-guide/">
-    <meta property="og:title" content="How to Use Plex with AirPlay — Complete Guide">
-    <meta property="og:description" content="Stream Plex content to Apple TV and AirPlay-compatible displays. AirPlay vs native app, Screen Mirroring with Phlix, and troubleshooting.">
+    <meta property="og:title" content="Plex and AirPlay: When to AirPlay and When to Use the Plex App on Your TV">
+    <meta property="og:description" content="When to AirPlay Plex movies, shows and music from an iPhone, iPad or Mac, when the Plex app on your TV is the better choice, audio limits, and fixes for AirPlay problems.">
     <meta property="og:site_name" content="Phlix">
     <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Use Plex with AirPlay — Complete Guide">
-    <meta name="twitter:description" content="Stream Plex content to Apple TV and AirPlay-compatible displays. AirPlay vs native app, Screen Mirroring with Phlix, and troubleshooting.">
+    <meta name="twitter:title" content="Plex and AirPlay: When to AirPlay and When to Use the Plex App on Your TV">
+    <meta name="twitter:description" content="When to AirPlay Plex movies, shows and music from an iPhone, iPad or Mac, when the Plex app on your TV is the better choice, audio limits, and fixes for AirPlay problems.">
     <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="apple-itunes-app" content="app-id=6796820208">
@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Use Plex with AirPlay — Complete Guide","description":"Stream Plex content to Apple TV and AirPlay-compatible displays. AirPlay vs native app, Screen Mirroring with Phlix, and troubleshooting.","datePublished":"2026-09-01","dateModified":"2026-11-24","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-airplay-guide/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"Plex and AirPlay: When to AirPlay and When to Use the Plex App on Your TV","description":"When to AirPlay Plex movies, shows and music from an iPhone, iPad or Mac, when the Plex app on your TV is the better choice, audio limits, and fixes for AirPlay problems.","datePublished":"2026-09-01","dateModified":"2026-12-14","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-airplay-guide/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Plex with AirPlay","item":"https://phlixapp.com/blog/plex-airplay-guide/"}]}
@@ -43,10 +43,12 @@
 
     <article>
         <span class="category features">Features</span>
-        <h1>How to Use Plex with AirPlay — Complete Guide</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated November 24, 2026 &middot; 9 min read</p>
+        <h1>Plex and AirPlay: When to AirPlay and When to Use the Plex App on Your TV</h1>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 14, 2026 &middot; 9 min read</p>
 
         <p>AirPlay is Apple's wireless streaming protocol, and it is one of the most common ways to get content from an iPhone, iPad, or Mac onto a television. If you use Plex on an Apple device, you have two options for getting that content onto your TV: AirPlay or the native Plex app on your streaming device. Each has trade-offs. This guide explains when to use AirPlay, when the native app is better, how Phlix puts just the photo on the TV during Screen Mirroring, and how to troubleshoot the issues that come up.</p>
+
+        <p>This guide is mostly about movies, TV shows and music. To put your photos on the TV as a slideshow, see <a href="/blog/plex-airplay-slideshow/">how to show a Plex photo slideshow on your TV with AirPlay</a>.</p>
 
         <h2>AirPlay vs. the Native Plex App</h2>
 
