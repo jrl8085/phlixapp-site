@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Set Up a Plex Photo Library — Complete Guide","description":"Add your photo collection to Plex Media Server. Folder structure, metadata, EXIF support, and tips for 100K+ libraries.","datePublished":"2026-09-01","dateModified":"2026-11-27","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-photo-library-setup/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"How to Set Up a Plex Photo Library — Complete Guide","description":"Add your photo collection to Plex Media Server. Folder structure, metadata, EXIF support, and tips for 100K+ libraries.","datePublished":"2026-09-01","dateModified":"2026-12-15","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-photo-library-setup/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Set Up a Plex Photo Library","item":"https://phlixapp.com/blog/plex-photo-library-setup/"}]}
@@ -44,7 +44,7 @@
     <article>
         <span class="category getting-started">Getting Started</span>
         <h1>How to Set Up a Plex Photo Library — Complete Guide</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated November 27, 2026 &middot; 11 min read</p>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 15, 2026 &middot; 11 min read</p>
 
         <p>Plex is not just for movies and TV shows. It can also serve as the backbone of a self-hosted photo library, giving you access to your entire photo collection from any device, anywhere, without uploading a single image to the cloud. If you value privacy and ownership over your photos, a Plex photo library lets you keep everything on hardware you control while still getting the convenience of browsing from your phone or TV.</p>
 
@@ -144,7 +144,16 @@
             <li><strong>PNG (.png):</strong> Supported for viewing. Larger file sizes than JPEG for photographs.</li>
             <li><strong>TIFF (.tif, .tiff):</strong> Supported, but very large file sizes can slow down thumbnail generation.</li>
             <li><strong>GIF (.gif):</strong> Static GIFs are displayed. Animated GIF support varies by client.</li>
+            <li><strong>HEIC / HEIF (.heic):</strong> Not officially supported. Plex has not added HEIC support for photo libraries, and in 2025 Plex staff said there is no ETA.</li>
         </ul>
+
+        <h3>If Your Photos Come from an iPhone</h3>
+        <p>iPhones save photos as HEIC by default, so this is the most common reason iPhone photos are missing from a Plex photo library or show without a thumbnail. Two ways around it:</p>
+        <ul>
+            <li><strong>Shoot JPEG from now on:</strong> on the iPhone, open Settings, Camera, Formats and choose "Most Compatible". Files get bigger, and photos you already took stay HEIC.</li>
+            <li><strong>Convert what you have:</strong> on a Mac, Preview can export HEIC as JPEG, and the <code>sips</code> command converts a whole folder at once. Keep the originals until you have checked the copies.</li>
+        </ul>
+        <p>Live Photos are a still image plus a short video; Plex shows them as separate files at best. More in <a href="/blog/plex-heic-live-photos/">Does Plex support HEIC and Live Photos?</a></p>
 
         <p>RAW files (CR2, CR3, NEF, ARW, DNG, ORF) are not directly supported by most Plex clients. If you shoot in RAW, export JPEGs alongside your RAW files for Plex. Keep the RAW files in a separate, non-scanned folder for editing purposes.</p>
 

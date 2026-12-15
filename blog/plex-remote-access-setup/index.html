@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Set Up Plex Remote Access — Stream From Anywhere | Phlix Blog</title>
-    <meta name="description" content="Set up Plex remote access to stream away from home. Turn it on, forward port 32400 to a fixed server IP and allow it through the firewall, or use a VPN.">
+    <title>How to Set Up Plex Remote Access, and Fix It When It Stops Working | Phlix Blog</title>
+    <meta name="description" content="Set up Plex remote access step by step, then fix it when it fails: port forwarding, UPnP, double NAT, CGNAT, firewalls, custom ports and Tailscale. Includes the 2025 Plex Pass change.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://phlixapp.com/blog/plex-remote-access-setup/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://phlixapp.com/blog/plex-remote-access-setup/">
-    <meta property="og:title" content="How to Set Up Plex Remote Access — Stream From Anywhere">
-    <meta property="og:description" content="Set up Plex remote access to stream away from home. Turn it on, forward port 32400 to a fixed server IP and allow it through the firewall, or use a VPN.">
+    <meta property="og:title" content="How to Set Up Plex Remote Access, and Fix It When It Stops Working">
+    <meta property="og:description" content="Set up Plex remote access step by step, then fix it when it fails: port forwarding, UPnP, double NAT, CGNAT, firewalls, custom ports and Tailscale. Includes the 2025 Plex Pass change.">
     <meta property="og:site_name" content="Phlix">
     <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Set Up Plex Remote Access — Stream From Anywhere">
-    <meta name="twitter:description" content="Set up Plex remote access to stream away from home. Turn it on, forward port 32400 to a fixed server IP and allow it through the firewall, or use a VPN.">
+    <meta name="twitter:title" content="How to Set Up Plex Remote Access, and Fix It When It Stops Working">
+    <meta name="twitter:description" content="Set up Plex remote access step by step, then fix it when it fails: port forwarding, UPnP, double NAT, CGNAT, firewalls, custom ports and Tailscale. Includes the 2025 Plex Pass change.">
     <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="apple-itunes-app" content="app-id=6796820208">
@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Set Up Plex Remote Access — Stream From Anywhere","description":"Set up Plex remote access to stream away from home. Turn it on, forward port 32400 to a fixed server IP and allow it through the firewall, or use a VPN.","datePublished":"2026-09-01","dateModified":"2026-09-01","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-remote-access-setup/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"How to Set Up Plex Remote Access, and Fix It When It Stops Working","description":"Set up Plex remote access step by step, then fix it when it fails: port forwarding, UPnP, double NAT, CGNAT, firewalls, custom ports and Tailscale. Includes the 2025 Plex Pass change.","datePublished":"2026-09-01","dateModified":"2026-12-15","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-remote-access-setup/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Set Up Plex Remote Access","item":"https://phlixapp.com/blog/plex-remote-access-setup/"}]}
@@ -43,10 +43,12 @@
 
     <article>
         <span class="category getting-started">Getting Started</span>
-        <h1>How to Set Up Plex Remote Access — Stream From Anywhere</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; 10 min read</p>
+        <h1>How to Set Up Plex Remote Access, and Fix It When It Stops Working</h1>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 15, 2026 &middot; 12 min read</p>
 
-        <p>One of Plex's best features is the ability to stream your media library from anywhere in the world. Whether you are at work, traveling, or at a friend's house, remote access lets you watch your movies, browse your photos, and listen to your music as if you were on your home network. But it requires some network configuration to work reliably. This guide walks through every step.</p>
+        <p>One of Plex's best features is the ability to stream your media library from anywhere in the world. Whether you are at work, traveling, or at a friend's house, remote access lets you watch your movies, browse your photos, and listen to your music as if you were on your home network. But it requires some network configuration to work reliably. This guide walks through every step, and then through the fixes when remote access stops working.</p>
+
+        <p>One change to know first: since April 29, 2025, streaming your own videos from outside your home needs a Plex Pass on the server owner's account or a Remote Watch Pass for the person watching. The setup below is the same either way. For the costs, see <a href="/blog/is-plex-pass-worth-it/">Is Plex Pass worth it?</a></p>
 
         <h2>How Remote Access Works</h2>
 
@@ -144,11 +146,25 @@ sudo firewall-cmd --reload</code></pre>
 
         <h2>Troubleshooting Common Issues</h2>
 
+        <h3>Read the Remote Access Status First</h3>
+        <p>Start at Settings, Remote Access on your server. Green with "Fully accessible outside your network" means it works. Red, or a status that flips between the two, means something between your server and the internet is blocking connections. Note the port shown there; every check below depends on it.</p>
+
+        <h3>UPnP Stopped Working</h3>
+        <p>UPnP rules can be lost after a router reboot, overwritten by another device, or never applied on some router firmware. If remote access worked and then stopped, turn off UPnP on the router, create the manual port forwarding rule from Step 2, tick "Manually specify public port" in Plex with the same port, and choose Retry.</p>
+
+        <h3>Check That the Port Is Open</h3>
+        <p>With the rule in place, test the port from outside with a port checker such as canyouseeme.org. If it shows closed, the rule points at the wrong address (check the server's IP), uses UDP instead of TCP, or traffic is blocked before it reaches your router (see the next two sections). Some ISPs block common ports: if the rule is right and the port is still closed, try a high custom port such as 42400.</p>
+
         <h3>Double NAT</h3>
         <p>If you have two routers in your network (common with ISP-provided gateways plus your own router), you have a double NAT situation. Port forwarding on only one router is not enough — traffic must be forwarded through both. Options include putting the ISP gateway into bridge mode (so it passes traffic directly to your router) or setting up port forwarding on both devices.</p>
+        <p><strong>How to tell:</strong> compare the WAN (internet) address on your router's status page with your public IP from a site such as whatismyip.com. If the router's WAN address starts with 192.168., 10. or 172.16.–172.31., another router sits in front of it. Bridge mode is the cleanest fix; forwarding on both routers works but is harder to debug.</p>
 
         <h3>CGNAT (Carrier-Grade NAT)</h3>
-        <p>Some ISPs, especially mobile and fiber providers, use CGNAT, where multiple customers share a single public IP. In this case, port forwarding is impossible because you do not have a dedicated public IP. Solutions include requesting a public IP from your ISP (some offer this for a small fee), using a VPN with port forwarding (like Tailscale or WireGuard), or using Plex's relay feature (limited to low quality without Plex Pass).</p>
+        <p>Some ISPs, especially mobile and fiber providers, use CGNAT, where multiple customers share a single public IP. In this case, port forwarding is impossible because you do not have a dedicated public IP. Solutions include requesting a public IP from your ISP (some offer this for a small fee), using a VPN or overlay network (like Tailscale or WireGuard, below), or relying on Plex's Relay, which is limited to 2 Mbps with Plex Pass and 1 Mbps without, too slow for most video.</p>
+        <p><strong>How to tell:</strong> if your router's WAN address is in the 100.64.0.0 to 100.127.255.255 range, or does not match your public IP and you have only one router, you are almost certainly behind CGNAT. No router setting can fix it.</p>
+
+        <h3>Firewall on the Server</h3>
+        <p>Plex usually adds its own Windows Firewall exception when it installs, but an update or a security suite can remove it. On Linux, <code>sudo ufw status</code> shows whether port 32400 is allowed. Step 5 has the commands for each system.</p>
 
         <h3>Remote Access Drops Intermittently</h3>
         <p>If remote access works but drops periodically, common causes include a changing dynamic IP (set up DDNS), ISP throttling, router instability (check for firmware updates), or the Plex server sleeping or hibernating (disable sleep on the server machine).</p>
@@ -157,7 +173,10 @@ sudo firewall-cmd --reload</code></pre>
 
         <p>If port forwarding is not an option due to CGNAT or complex network setups, a VPN tunnel can provide remote access without opening any ports. Tailscale is the simplest option — install it on your Plex server and your remote devices, and they can communicate as if they were on the same local network. WireGuard is another option for users who prefer self-hosting their VPN endpoint.</p>
 
-        <p>With either approach, you access Plex using the VPN-assigned IP address of your server, bypassing the need for public port forwarding entirely.</p>
+        <p>With either approach, you access Plex using the VPN-assigned IP address of your server, bypassing the need for public port forwarding entirely. Some Plex apps need that address added as a custom server connection. ZeroTier is a similar option with a different management model.</p>
+
+        <h2>Test from Outside Your Home</h2>
+        <p>After any change, test from a different network. Turn off Wi-Fi on your phone, open a Plex app on cellular data, and play something for a few minutes. A test from inside your home can connect locally and look fine when remote access is still broken.</p>
 
         <div class="cta-box">
             <h3>Phlix — A Photo App That Works with Plex</h3>

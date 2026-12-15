@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Add External Subtitles to Plex — SRT, ASS, and VobSub | Phlix Blog</title>
-    <meta name="description" content="Add external subtitle files to your Plex library. Naming conventions, language tags, forced flags, and format compatibility.">
+    <title>Plex Subtitles: Add External SRT, ASS and VobSub Files and Fix Common Problems | Phlix Blog</title>
+    <meta name="description" content="Add external subtitles to Plex and fix the common problems: naming and language tags, forced and SDH subtitles, missing or out-of-sync subtitles, and subtitles that force a transcode.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://phlixapp.com/blog/plex-external-subtitles-guide/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://phlixapp.com/blog/plex-external-subtitles-guide/">
-    <meta property="og:title" content="How to Add External Subtitles to Plex — SRT, ASS, and VobSub">
-    <meta property="og:description" content="Add external subtitle files to your Plex library. Naming conventions, language tags, forced flags, and format compatibility.">
+    <meta property="og:title" content="Plex Subtitles: Add External SRT, ASS and VobSub Files and Fix Common Problems">
+    <meta property="og:description" content="Add external subtitles to Plex and fix the common problems: naming and language tags, forced and SDH subtitles, missing or out-of-sync subtitles, and subtitles that force a transcode.">
     <meta property="og:site_name" content="Phlix">
     <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Add External Subtitles to Plex — SRT, ASS, and VobSub">
-    <meta name="twitter:description" content="Add external subtitle files to your Plex library. Naming conventions, language tags, forced flags, and format compatibility.">
+    <meta name="twitter:title" content="Plex Subtitles: Add External SRT, ASS and VobSub Files and Fix Common Problems">
+    <meta name="twitter:description" content="Add external subtitles to Plex and fix the common problems: naming and language tags, forced and SDH subtitles, missing or out-of-sync subtitles, and subtitles that force a transcode.">
     <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="apple-itunes-app" content="app-id=6796820208">
@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Add External Subtitles to Plex — SRT, ASS, and VobSub","description":"Add external subtitle files to your Plex library. Naming conventions, language tags, forced flags, and format compatibility.","datePublished":"2026-09-01","dateModified":"2026-09-01","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-external-subtitles-guide/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"Plex Subtitles: Add External SRT, ASS and VobSub Files and Fix Common Problems","description":"Add external subtitles to Plex and fix the common problems: naming and language tags, forced and SDH subtitles, missing or out-of-sync subtitles, and subtitles that force a transcode.","datePublished":"2026-09-01","dateModified":"2026-12-15","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-external-subtitles-guide/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"External Subtitles in Plex","item":"https://phlixapp.com/blog/plex-external-subtitles-guide/"}]}
@@ -43,8 +43,8 @@
 
     <article>
         <span class="category features">Features</span>
-        <h1>How to Add External Subtitles to Plex -- SRT, ASS, and VobSub</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; 9 min read</p>
+        <h1>Plex Subtitles: Add External SRT, ASS and VobSub Files and Fix Common Problems</h1>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 15, 2026 &middot; 11 min read</p>
 
         <p>Subtitles are essential for accessibility, foreign language content, and noisy environments. While many video files include embedded subtitle tracks, there are times when you need to add external subtitle files -- maybe the embedded subs are poor quality, in the wrong language, or missing entirely. Plex handles external subtitles well, but only if you follow the correct naming conventions and file placement rules.</p>
 
@@ -123,13 +123,16 @@ Show Name - S01E01 - Episode Title.fr.srt</code></pre>
         <h3>Per-User Settings</h3>
         <p>Each Plex user (including managed users and shared users) can override subtitle settings from their account preferences. This is useful for multilingual households where different family members prefer different subtitle languages.</p>
 
-        <h2>The OpenSubtitles Agent</h2>
+        <h2>Downloading Subtitles</h2>
 
-        <p>If you do not want to manually download and place subtitle files, Plex can search for subtitles automatically using the OpenSubtitles.org agent. This agent searches the OpenSubtitles database when a media item lacks subtitles in the user's preferred language.</p>
+        <p>Plex Media Server no longer downloads subtitles during library scans: the legacy OpenSubtitles agent that did this was removed in server version 1.40 (2024), after OpenSubtitles changed its service. Two ways remain:</p>
 
-        <p>To enable it, go to Settings, Agents, and enable the OpenSubtitles.org agent for your movie and TV show libraries. You will need to create a free OpenSubtitles account and enter your credentials in the agent settings. Once configured, Plex will download matching subtitles automatically during library scans and metadata refreshes.</p>
+        <ul>
+            <li><strong>On-demand search in the Plex apps.</strong> While a movie or episode is open or playing, the subtitle menu in many Plex apps offers a search for subtitles. Pick a result that matches your release and Plex saves it with the item.</li>
+            <li><strong>Bazarr.</strong> A separate, free tool that watches your library, downloads subtitles from several sources (including OpenSubtitles.com), scores them, and saves them next to your files with the right names. It works with Sonarr and Radarr.</li>
+        </ul>
 
-        <p><strong>Caveats:</strong> Automatically downloaded subtitles are not always perfectly synced to your specific video file. Different releases may have different timing. If subtitles are consistently out of sync, download subtitles manually from a site like opensubtitles.org or subscene.com, verifying that you match the correct release group or file hash.</p>
+        <p><strong>Caveats:</strong> Automatically downloaded subtitles are not always perfectly synced to your specific video file. Different releases may have different timing. If subtitles are consistently out of sync, download subtitles manually from a site like opensubtitles.com, verifying that you match the correct release group or file hash.</p>
 
         <h2>Subtitle-Related Transcoding</h2>
 
@@ -155,6 +158,16 @@ Show Name - S01E01 - Episode Title.fr.srt</code></pre>
             <li><strong>Verify the format.</strong> Open the SRT file and confirm it has the correct structure: numbered entries with timestamps in <code>HH:MM:SS,mmm --> HH:MM:SS,mmm</code> format followed by text lines.</li>
         </ol>
 
+        <h3>Subtitles Missing from an Embedded Track</h3>
+        <p>To see what Plex detected, open the item, choose <strong>Get Info</strong> from the three-dot menu and look at the subtitle streams listed in the media info. If an embedded track is missing there, remuxing the file with MKVToolNix often fixes detection. If an external file is missing, check the name and folder as above, then choose <strong>Refresh Metadata</strong> on the item.</p>
+
+        <h2>Fixing Out-of-Sync Subtitles</h2>
+        <p>Subtitles that run early or late were usually made for a different release of the video: another cut, frame rate or start offset. Many Plex apps let you shift subtitle timing during playback, which is a quick fix for one viewing. For a lasting fix, change the file itself with Subtitle Edit or Aegisub: shift every line by a fixed offset, or, if the gap grows over the course of the film, convert the frame rate (23.976 to 25 fps is the most common case).</p>
+
+        <h2>Burn-In vs. Overlay</h2>
+        <p>Plex shows subtitles in one of two ways. With an <strong>overlay</strong>, the app draws text subtitles on top of the video itself, so the video can still direct play. With <strong>burn-in</strong>, the server draws the subtitles into the picture, which needs a full video transcode. Image subtitles (PGS, VobSub) are burned in on most devices, and some apps also burn in styled ASS subtitles.</p>
+        <p>Some Plex apps have a <strong>Burn Subtitles</strong> player setting. In Plex Web it is under Settings, Plex Web, Player (show advanced settings): "Automatic" burns in image subtitles and complex ASS subtitles, and "Only image formats" leaves ASS subtitles to the app, which keeps the video direct playing but can lose their styling. If a server keeps transcoding because of PGS tracks, converting them to SRT with an OCR tool such as Subtitle Edit removes the cause.</p>
+
         <div class="cta-box">
             <h3>Phlix -- A Photo App That Works with Plex</h3>
             <p>While subtitles enhance your video library, Phlix, an independent app that works with Plex Media Server, is made for the photos on your server: it offers a chronological timeline, saves to the Photos app, and big-screen slideshows on your TV. Free to browse, Pro from $6.99/yr.</p>
@@ -167,9 +180,9 @@ Show Name - S01E01 - Episode Title.fr.srt</code></pre>
     <section class="related">
         <h2>Related Articles</h2>
         <div class="related-grid">
-            <a href="/blog/fix-plex-subtitles/" class="related-card">
-                <h3>Fix Plex Subtitle Issues</h3>
-                <p>Troubleshoot subtitle sync, rendering, and missing subtitle problems.</p>
+            <a href="/blog/fix-plex-audio-sync/" class="related-card">
+                <h3>Fix Plex Audio Sync</h3>
+                <p>When the sound runs ahead of or behind the picture.</p>
             </a>
             <a href="/blog/plex-transcoding-explained/" class="related-card">
                 <h3>Plex Transcoding Explained</h3>

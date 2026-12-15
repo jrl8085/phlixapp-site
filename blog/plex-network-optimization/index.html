@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Optimize Your Network for Plex Streaming | Phlix Blog</title>
-    <meta name="description" content="Optimize your network for smoother Plex streaming. Learn how much bandwidth each quality needs and how Ethernet, Wi-Fi and QoS settings reduce buffering.">
+    <title>How to Optimize Your Network and Server for Plex Streaming | Phlix Blog</title>
+    <meta name="description" content="Speed up Plex streaming: bandwidth per quality, Ethernet and Wi-Fi, QoS, remote bitrate limits, and the server-side fixes (transcoding, database, scheduled tasks, SSD) when the network is not the problem.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://phlixapp.com/blog/plex-network-optimization/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://phlixapp.com/blog/plex-network-optimization/">
-    <meta property="og:title" content="How to Optimize Your Network for Plex Streaming">
-    <meta property="og:description" content="Optimize your network for smoother Plex streaming. Learn how much bandwidth each quality needs and how Ethernet, Wi-Fi and QoS settings reduce buffering.">
+    <meta property="og:title" content="How to Optimize Your Network and Server for Plex Streaming">
+    <meta property="og:description" content="Speed up Plex streaming: bandwidth per quality, Ethernet and Wi-Fi, QoS, remote bitrate limits, and the server-side fixes (transcoding, database, scheduled tasks, SSD) when the network is not the problem.">
     <meta property="og:site_name" content="Phlix">
     <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Optimize Your Network for Plex Streaming">
-    <meta name="twitter:description" content="Optimize your network for smoother Plex streaming. Learn how much bandwidth each quality needs and how Ethernet, Wi-Fi and QoS settings reduce buffering.">
+    <meta name="twitter:title" content="How to Optimize Your Network and Server for Plex Streaming">
+    <meta name="twitter:description" content="Speed up Plex streaming: bandwidth per quality, Ethernet and Wi-Fi, QoS, remote bitrate limits, and the server-side fixes (transcoding, database, scheduled tasks, SSD) when the network is not the problem.">
     <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="apple-itunes-app" content="app-id=6796820208">
@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Optimize Your Network for Plex Streaming","description":"Optimize your network for smoother Plex streaming. Learn how much bandwidth each quality needs and how Ethernet, Wi-Fi and QoS settings reduce buffering.","datePublished":"2026-09-01","dateModified":"2026-09-01","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-network-optimization/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"How to Optimize Your Network and Server for Plex Streaming","description":"Speed up Plex streaming: bandwidth per quality, Ethernet and Wi-Fi, QoS, remote bitrate limits, and the server-side fixes (transcoding, database, scheduled tasks, SSD) when the network is not the problem.","datePublished":"2026-09-01","dateModified":"2026-12-15","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/plex-network-optimization/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Optimize Your Network for Plex Streaming","item":"https://phlixapp.com/blog/plex-network-optimization/"}]}
@@ -43,8 +43,8 @@
 
     <article>
         <span class="category advanced">Advanced</span>
-        <h1>How to Optimize Your Network for Plex Streaming</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; 10 min read</p>
+        <h1>How to Optimize Your Network and Server for Plex Streaming</h1>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 15, 2026 &middot; 13 min read</p>
 
         <p>A powerful Plex server means nothing if your network cannot deliver the stream reliably to your devices. Buffering, stuttering, and connection drops are almost always network problems, not server problems. Whether you are streaming 4K HDR to a TV in the next room or sharing your library with friends across the country, your network setup determines the quality of the experience. This guide covers practical optimizations from basic Ethernet wiring to advanced VLAN configurations.</p>
 
@@ -154,11 +154,27 @@
 
         <h3>Setting Bandwidth Limits</h3>
 
-        <p>In Plex Settings under Network, configure the "Limit remote stream bitrate" option. Set this to a value below your upload speed to leave headroom for other internet activity. If your upload is 10 Mbps, set the remote limit to 8 Mbps. This forces Plex to transcode to a lower quality rather than attempting to stream original quality and buffering.</p>
+        <p>In Plex Settings under Remote Access, set your internet upload speed and the "Limit remote stream bitrate" option. Set this to a value below your upload speed to leave headroom for other internet activity. If your upload is 10 Mbps, set the remote limit to 8 Mbps. This forces Plex to transcode to a lower quality rather than attempting to stream original quality and buffering.</p>
 
         <h3>Per-User Bandwidth</h3>
 
         <p>If multiple remote users stream simultaneously, divide your upload speed accordingly. With 10 Mbps upload and two remote users, each gets effectively 5 Mbps — enough for 720p but not 1080p. Set per-user limits in the sharing settings to prevent one user from consuming all available upload bandwidth.</p>
+
+        <h2>When It Is the Server, Not the Network</h2>
+
+        <p>If streams buffer even on a wired connection, or menus and scans are slow, look at the server. These are the fixes that make a measurable difference:</p>
+
+        <h3>Transcoding Load</h3>
+        <p>Open the Plex dashboard while something plays. If the stream shows "Transcode" and the server's CPU is near 100%, the server cannot keep up. Hardware transcoding (Intel Quick Sync or an NVIDIA GPU) takes most of that load off the CPU; it needs Plex Pass and is turned on in Settings, Transcoder, "Use hardware acceleration when available". In Docker, pass <code>/dev/dri</code> into the container for Quick Sync, or use the NVIDIA Container Toolkit. Better still, avoid the transcode: an incompatible subtitle or audio track is often the cause. See <a href="/blog/plex-gpu-transcoding/">Plex GPU transcoding</a>.</p>
+
+        <h3>Fast Storage for Plex's Own Data</h3>
+        <p>Keep the Plex data folder (database, metadata and thumbnails) on an SSD, even if the media stays on hard drives; browsing and scans speed up noticeably. On a server with plenty of memory, pointing the transcoder's temporary folder (Settings, Transcoder) at an SSD or a RAM disk removes another disk bottleneck when several streams transcode at once.</p>
+
+        <h3>Database Upkeep</h3>
+        <p>Plex keeps its library in a SQLite database that grows and fragments over years of use. Plex's Optimize Database action (in the Plex Web settings under Troubleshooting) compacts it and rebuilds its indexes. Back it up first; if Plex reports corruption, see <a href="/blog/plex-database-repair/">How to repair the Plex database</a>.</p>
+
+        <h3>Background Tasks at the Wrong Time</h3>
+        <p>Video preview thumbnails, media analysis and library scans are CPU and disk heavy. Set the maintenance window in Settings, Scheduled Tasks to hours when nobody watches, and on a weak server turn video preview thumbnails off in the library's advanced settings. See <a href="/blog/plex-scheduled-tasks-guide/">Plex scheduled tasks</a>.</p>
 
         <h2>Testing Your Network</h2>
 
@@ -168,6 +184,7 @@
             <li><strong>Local speed test:</strong> Use <code>iperf3</code> between your server and a client device to measure actual LAN throughput, independent of internet speed.</li>
             <li><strong>Bufferbloat test:</strong> Run the Waveform bufferbloat test at <code>waveform.com/tools/bufferbloat</code> to check for latency under load.</li>
             <li><strong>Plex dashboard:</strong> Monitor active streams in the Plex dashboard. Check whether streams are direct playing or transcoding, and whether any show bandwidth warnings.</li>
+            <li><strong>Before and after:</strong> Tautulli, or your system monitor (Task Manager, Activity Monitor or <code>htop</code>), shows CPU, memory and disk load over time, so you can see whether each change helped.</li>
         </ul>
 
         <div class="cta-box">

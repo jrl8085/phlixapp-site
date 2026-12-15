@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Organize Your Media Library for Plex — Complete Guide | Phlix Blog</title>
-    <meta name="description" content="How to organize your media library for Plex. Learn the naming and folder rules for movies, TV shows, music and photos that help Plex match your files.">
+    <title>How to Organize and Name Movies, TV Shows, Music and Photos for Plex | Phlix Blog</title>
+    <meta name="description" content="How to name and organize movies, TV shows, music and photos for Plex: folder rules, editions, extras, specials, multi-episode files, episode ordering and fixing wrong matches.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://phlixapp.com/blog/organize-media-library-plex/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,16 +12,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://phlixapp.com/blog/organize-media-library-plex/">
-    <meta property="og:title" content="How to Organize Your Media Library for Plex — Complete Guide">
-    <meta property="og:description" content="How to organize your media library for Plex. Learn the naming and folder rules for movies, TV shows, music and photos that help Plex match your files.">
+    <meta property="og:title" content="How to Organize and Name Movies, TV Shows, Music and Photos for Plex">
+    <meta property="og:description" content="How to name and organize movies, TV shows, music and photos for Plex: folder rules, editions, extras, specials, multi-episode files, episode ordering and fixing wrong matches.">
     <meta property="og:site_name" content="Phlix">
     <meta property="og:image" content="https://phlixapp.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How to Organize Your Media Library for Plex — Complete Guide">
-    <meta name="twitter:description" content="How to organize your media library for Plex. Learn the naming and folder rules for movies, TV shows, music and photos that help Plex match your files.">
+    <meta name="twitter:title" content="How to Organize and Name Movies, TV Shows, Music and Photos for Plex">
+    <meta name="twitter:description" content="How to name and organize movies, TV shows, music and photos for Plex: folder rules, editions, extras, specials, multi-episode files, episode ordering and fixing wrong matches.">
     <meta name="twitter:image" content="https://phlixapp.com/og-image.jpg">
     <meta name="twitter:image:alt" content="Phlix — a chronological photo timeline that works with Plex Media Server">
     <meta name="apple-itunes-app" content="app-id=6796820208">
@@ -29,7 +29,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"How to Organize Your Media Library for Plex — Complete Guide","description":"How to organize your media library for Plex. Learn the naming and folder rules for movies, TV shows, music and photos that help Plex match your files.","datePublished":"2026-09-01","dateModified":"2026-09-01","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/organize-media-library-plex/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"How to Organize and Name Movies, TV Shows, Music and Photos for Plex","description":"How to name and organize movies, TV shows, music and photos for Plex: folder rules, editions, extras, specials, multi-episode files, episode ordering and fixing wrong matches.","datePublished":"2026-09-01","dateModified":"2026-12-15","author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis","sameAs":["https://apps.apple.com/us/developer/jason-loomis/id1886235299","https://github.com/jrl8085"]},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/blog/organize-media-library-plex/"}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://phlixapp.com/blog/"},{"@type":"ListItem","position":3,"name":"Organize Your Media Library for Plex","item":"https://phlixapp.com/blog/organize-media-library-plex/"}]}
@@ -43,8 +43,8 @@
 
     <article>
         <span class="category getting-started">Getting Started</span>
-        <h1>How to Organize Your Media Library for Plex — Complete Guide</h1>
-        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; 10 min read</p>
+        <h1>How to Organize and Name Movies, TV Shows, Music and Photos for Plex</h1>
+        <p class="meta">By Jason Loomis &middot; September 1, 2026 &middot; Updated December 15, 2026 &middot; 14 min read</p>
 
         <p>Plex is only as good as the files you feed it. When your media is named correctly and organized into the right folder structure, Plex automatically downloads the correct posters, descriptions, ratings, and episode data. When it is not, you get wrong matches, missing items, and hours of manual fixing. This guide covers the naming conventions and folder structures for every media type Plex supports.</p>
 
@@ -81,12 +81,49 @@
             <li>Do not put multiple movies in the same folder.</li>
         </ul>
 
+        <h3>Edition Tags</h3>
+        <p>If you keep a particular cut of a film, add an edition tag in curly braces after the year. Plex shows the edition name on the movie page:</p>
+        <pre><code>Blade Runner (1982)/
+  Blade Runner (1982) {edition-Final Cut}.mkv
+Apocalypse Now (1979)/
+  Apocalypse Now (1979) {edition-Redux}.mkv</code></pre>
+
+        <h3>Several Versions of One Movie</h3>
+        <p>To keep, say, a 4K and a 1080p copy, put both files in the same movie folder. Plex groups them as one movie and lets you choose a version when you play it. A short suffix such as <code> - 2160p</code> or <code> - 1080p</code> makes the versions easy to tell apart:</p>
+        <pre><code>Interstellar (2014)/
+  Interstellar (2014) - 2160p.mkv
+  Interstellar (2014) - 1080p.mkv</code></pre>
+
+        <h3>Extras</h3>
+        <p>Trailers, deleted scenes and other bonus videos go in subfolders inside the movie folder. Plex recognizes these folder names: <code>Behind The Scenes</code>, <code>Deleted Scenes</code>, <code>Featurettes</code>, <code>Interviews</code>, <code>Scenes</code>, <code>Shorts</code>, <code>Trailers</code> and <code>Other</code>.</p>
+        <pre><code>The Dark Knight (2008)/
+  The Dark Knight (2008).mkv
+  Deleted Scenes/
+    Hospital Extended.mkv
+  Trailers/
+    Theatrical Trailer.mkv</code></pre>
+
+        <h3>When the Name Is Not Enough: Database IDs</h3>
+        <p>For common, foreign-language or abbreviated titles, you can put the TheMovieDB or IMDb ID in the folder or file name, and Plex uses it to match:</p>
+        <pre><code>Saw (2004) {tmdb-176}/
+  Saw (2004) {tmdb-176}.mkv
+Ran (1985) {imdb-tt0089881}/
+  Ran (1985) {imdb-tt0089881}.mkv</code></pre>
+        <p>The TMDB ID is the number at the end of the movie's address on themoviedb.org; the IMDb ID is the <code>tt</code> number in its imdb.com address.</p>
+
+        <h3>Two More Movie Mistakes</h3>
+        <ul>
+            <li><strong>The wrong year.</strong> A film that premiered at a festival in December and opened in January can be listed under either year. Use the year TheMovieDB lists, not the one you remember.</li>
+            <li><strong>Articles moved to the end.</strong> Name it <code>The Matrix (1999)</code>, not <code>Matrix, The (1999)</code>. Plex already ignores "The", "A" and "An" when it sorts.</li>
+        </ul>
+
         <h3>Subtitles</h3>
         <p>Place subtitle files in the same folder as the movie, using the same base name plus a language code:</p>
         <pre><code>The Matrix (1999)/
   The Matrix (1999).mkv
   The Matrix (1999).en.srt
   The Matrix (1999).es.srt</code></pre>
+        <p>Language codes, forced and SDH subtitles, and what to do when subtitles do not show up are covered in <a href="/blog/plex-external-subtitles-guide/">Plex subtitles: add external files and fix common problems</a>.</p>
 
         <h2>TV Shows</h2>
 
@@ -116,6 +153,29 @@
         <h3>Common TV Naming Mistakes</h3>
         <p><strong>Wrong:</strong> <code>breaking.bad.s01e01.720p.bluray.mkv</code> — Plex might parse this correctly, but the dots and extra tags increase the chance of a mismatch.</p>
         <p><strong>Right:</strong> <code>Breaking Bad - S01E01 - Pilot.mkv</code> — Clean, unambiguous, matches every time.</p>
+
+        <h3>Specials</h3>
+        <p>Specials, unaired pilots and other out-of-sequence episodes go in a <code>Season 00</code> folder. Take the episode number from the show's Specials list on TheMovieDB or TheTVDB rather than numbering them yourself; a made-up number pulls the wrong title and description.</p>
+        <pre><code>The Office (US)/
+  Season 00/
+    The Office (US) - S00E01 - The Interview.mkv</code></pre>
+
+        <h3>Daily Shows</h3>
+        <p>Talk shows and news programs are often listed by air date. Use the date in place of <code>SxxExx</code>:</p>
+        <pre><code>The Daily Show/
+  Season 2024/
+    The Daily Show - 2024-03-15.mkv</code></pre>
+        <p>Some daily shows are numbered by season and episode on TheMovieDB or TheTVDB instead. Check the listing and match whichever scheme it uses.</p>
+
+        <h3>Episode Order and Anime</h3>
+        <p>TheMovieDB and TheTVDB sometimes number the same episodes differently, and anime is often listed with absolute numbering (episode 1 to 500 with no seasons). Look the show up on the source your library uses, name the files to match that listing, and if needed change the episode ordering in the show's or the library's Advanced settings in Plex. Use one source per library; mixing numbering from both is a common cause of mismatched episodes.</p>
+
+        <h3>Shows with the Same Name, Miniseries and Split Seasons</h3>
+        <ul>
+            <li><strong>Same name:</strong> add the year of the first episode to the show folder, for example <code>Charmed (1998)</code> and <code>Charmed (2018)</code>.</li>
+            <li><strong>Miniseries:</strong> name it like any other show, with <code>Season 01</code>.</li>
+            <li><strong>Split seasons</strong> ("Part 1" and "Part 2"): usually one season in the database. Keep one season folder with continuous episode numbers.</li>
+        </ul>
 
         <h2>Music</h2>
 
@@ -167,7 +227,7 @@
     2024-01-15_001.jpg</code></pre>
 
         <h3>EXIF Data</h3>
-        <p>Plex reads EXIF metadata from JPEG and TIFF files, including date taken, camera model, GPS coordinates, and orientation. Make sure your photos have intact EXIF data. Some image editors strip EXIF when saving, and some cloud services strip GPS data for privacy. Photos without EXIF date data will be sorted by file modification date, which is often inaccurate after copying files between drives.</p>
+        <p>Plex reads EXIF metadata from JPEG files, including date taken, camera model, GPS coordinates, and orientation. Make sure your photos have intact EXIF data. Some image editors strip EXIF when saving, and some cloud services strip GPS data for privacy. Photos without EXIF date data will be sorted by file modification date, which is often inaccurate after copying files between drives.</p>
 
         <h3>Supported Formats</h3>
         <p>Plex supports JPEG, PNG, TIFF, and GIF for photos. RAW files (CR2, NEF, ARW, DNG) are not directly supported in most Plex clients. If you shoot RAW, keep both the RAW and a JPEG export in your library, or convert to JPEG for Plex.</p>
@@ -184,7 +244,7 @@
         <p>Some characters can cause issues across operating systems or network shares. Avoid colons, backslashes, and angle brackets in folder and file names. If a movie title contains a colon (like "Spider-Man: Homecoming"), you can either omit it or replace it with a dash.</p>
 
         <h3>Fix Mismatches Manually</h3>
-        <p>If Plex matches a file incorrectly, you do not necessarily need to rename the file. In the Plex web interface, click the three-dot menu on any item, select "Fix Match," and search for the correct title. This creates a manual override that persists through future scans. However, fixing the filename is always the better long-term solution.</p>
+        <p>If Plex matches a file incorrectly, you do not necessarily need to rename the file. In the Plex web interface, click the three-dot menu on any item, select "Fix Match," and search for the correct title. This creates a manual override that persists through future scans. However, fixing the filename is always the better long-term solution. If a show or movie is matched to the wrong title entirely, choose "Unmatch" first, then "Fix Match", and fix it at the show level rather than episode by episode.</p>
 
         <h2>Metadata Agents</h2>
 
@@ -205,7 +265,11 @@
 
         <p><strong>MusicBrainz Picard:</strong> An open-source music tagger that identifies tracks by audio fingerprint and applies correct metadata from the MusicBrainz database.</p>
 
-        <p><strong>Tiny Media Manager:</strong> A media management tool that can rename files, download metadata, and organize your library to match Plex's expected structure.</p>
+        <p><strong>Sonarr and Radarr:</strong> If you already use them, they rename new episodes and movies into a Plex-friendly format as they arrive.</p>
+
+        <p><strong>Tiny Media Manager:</strong> A free media management tool that can rename files, download metadata, and organize your library to match Plex's expected structure.</p>
+
+        <p>After renaming, open the library's menu in Plex and choose "Scan Library Files", then spot-check a few movies and shows.</p>
 
         <p>Spending an hour organizing your library before adding it to Plex saves many hours of fixing mismatches later. Get the naming right from the start, and Plex does the rest.</p>
 
