@@ -30,7 +30,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Plex Camera Upload: what happened to it, and how to back up your iPhone photos to Plex now","description":"Plex announced in March 2021 that it was ending Camera Upload in its apps. How to get the photos on an iPhone or iPad into a Plex photo library now, including Camera Upload (Beta) in Phlix, an independent app that works with Plex Media Server.","datePublished":"2026-11-24","dateModified":"2026-11-27","inLanguage":"en","author":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/plex-camera-upload/","about":[{"@type":"Thing","name":"Camera upload"},{"@type":"SoftwareApplication","name":"Phlix Photos","operatingSystem":"iOS, iPadOS","applicationCategory":"MultimediaApplication","url":"https://phlixapp.com/"}],"citation":["https://web.archive.org/web/20210319005631/https://forums.plex.tv/t/important-info-about-camera-upload-in-plex/700626","https://forums.plex.tv/t/plex-photos-app-not-uploading-to-server/927683"]}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Plex Camera Upload: what happened to it, and how to back up your iPhone photos to Plex now","description":"Plex announced in March 2021 that it was ending Camera Upload in its apps. How to get the photos on an iPhone or iPad into a Plex photo library now, including Camera Upload (Beta) in Phlix, an independent app that works with Plex Media Server.","datePublished":"2026-11-24","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/plex-camera-upload/","about":[{"@type":"Thing","name":"Camera upload"},{"@type":"SoftwareApplication","name":"Phlix Photos","operatingSystem":"iOS, iPadOS","applicationCategory":"MultimediaApplication","url":"https://phlixapp.com/"}],"citation":["https://web.archive.org/web/20210319005631/https://forums.plex.tv/t/important-info-about-camera-upload-in-plex/700626","https://forums.plex.tv/t/plex-photos-app-not-uploading-to-server/927683"]}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://phlixapp.com/"},{"@type":"ListItem","position":2,"name":"Plex Camera Upload","item":"https://phlixapp.com/plex-camera-upload/"}]}
@@ -43,7 +43,7 @@
     {"@type":"Question","name":"Does Phlix Camera Upload need Plex Pass?","acceptedAnswer":{"@type":"Answer","text":"No. The helper writes ordinary files into a folder of your Plex photo library, which works with every Plex Media Server."}},
     {"@type":"Question","name":"Does it upload away from home or over mobile data?","acceptedAnswer":{"@type":"Answer","text":"No, on purpose. Phlix uploads only while the iPhone or iPad is on your home Wi-Fi. Away from home it does not start uploads or look for your server, apart from rare cases that the privacy policy lists; even then, your photos go only to your own helper. Photos you take on a trip upload when you are back."}},
     {"@type":"Question","name":"Does it delete photos from my iPhone?","acceptedAnswer":{"@type":"Answer","text":"No. It is a one-way copy. Phlix never deletes or changes anything in your Photo Library, and deleting a photo on the phone leaves the copy on the server."}},
-    {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"The helper is free, and its source code is public. In the app, the first 100 uploads are free, and Phlix Pro uploads the rest: $19.99 once, with Family Sharing, or $6.99 a year, with a 14-day free trial that never charges you."}},
+    {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"The helper is free, and its source code is public. In the app, Camera Upload is free for your first 3 days and part of Phlix Pro after that: $19.99 once, with Family Sharing, no subscription."}},
     {"@type":"Question","name":"What do I need?","acceptedAnswer":{"@type":"Answer","text":"Plex Media Server with a photo library, on a computer or NAS that runs Docker (Linux, a Mac or Windows PC with Docker Desktop, Synology, Unraid, TrueNAS SCALE or QNAP); Phlix 1.0.21 or later on an iPhone or iPad; and the phone and the server on the same home network."}},
     {"@type":"Question","name":"Is Phlix made by Plex?","acceptedAnswer":{"@type":"Answer","text":"No. Phlix is an independent application and is not affiliated with, endorsed, or sponsored by Plex, Inc. It works with Plex Media Server."}},
     {"@type":"Question","name":"Is there an Android version?","acceptedAnswer":{"@type":"Answer","text":"No. Phlix is an app for iPhone and iPad."}}
@@ -99,7 +99,7 @@
     <article class="answer-page">
         <span class="category photos">Photos &middot; Answers</span>
         <h1>Plex Camera Upload: what happened to it, and how to back up your iPhone photos to Plex now</h1>
-        <p class="meta">Updated November 27, 2026 &middot; 5 min read</p>
+        <p class="meta">Updated December 21, 2026 &middot; 5 min read</p>
 
         <div class="answer" id="short-answer">
             <h2>The short answer</h2>
@@ -129,7 +129,7 @@
             <li><strong>Only copies.</strong> Nothing is ever deleted or changed on your phone.</li>
             <li><strong>In your Plex library.</strong> Each device gets its own folder, with a folder for each year and month, so the photos show up in Plex, and in Phlix, next to everything else.</li>
         </ul>
-        <p>The helper is free. In the app, the first 100 uploads are free, and <a href="/#pricing">Phlix Pro</a> uploads the rest. Camera Upload is a beta: keep your own backup of anything you cannot replace. <a href="/camera-upload/#beta">What the beta does, and what it does not do</a>.</p>
+        <p>The helper is free. In the app, Camera Upload is free for your first 3 days and part of <a href="/#pricing">Phlix Pro</a> after that. Camera Upload is a beta: keep your own backup of anything you cannot replace. <a href="/camera-upload/#beta">What the beta does, and what it does not do</a>.</p>
 
         <h3 id="by-hand">2. By hand, now and then</h3>
         <p>Without an app, copy the photos yourself, then let Plex scan:</p>
@@ -206,7 +206,7 @@
         </details>
         <details>
             <summary>What does it cost?</summary>
-            <div class="inner"><p>The helper is free, and its source code is public. In the app, the first 100 uploads are free, and Phlix Pro uploads the rest: $19.99 once, with Family Sharing, or $6.99 a year, with a 14-day free trial that never charges you.</p></div>
+            <div class="inner"><p>The helper is free, and its source code is public. In the app, Camera Upload is free for your first 3 days and part of Phlix Pro after that: $19.99 once, with Family Sharing, no subscription.</p></div>
         </details>
         <details>
             <summary>What do I need?</summary>

@@ -31,7 +31,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XBXHBYYTL8"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XBXHBYYTL8');</script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"TechArticle","headline":"Camera Upload (Beta): back up your iPhone photos to your own Plex server","description":"Set up Camera Upload (Beta) in Phlix: a free Docker helper next to Plex Media Server that receives your iPhone's photos over your home Wi-Fi. With a list of what the beta does and what it does not do.","datePublished":"2026-11-22","dateModified":"2026-12-13","inLanguage":"en","author":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/camera-upload/","image":"https://phlixapp.com/camera-upload/img/backed-up.jpg","about":{"@type":"SoftwareApplication","@id":"https://phlixapp.com/#app","name":"Phlix Photos","url":"https://phlixapp.com/","sameAs":"https://apps.apple.com/app/phlix-photos/id6796820208"},"mentions":{"@id":"https://phlixapp.com/camera-upload/#helper"}}
+    {"@context":"https://schema.org","@type":"TechArticle","headline":"Camera Upload (Beta): back up your iPhone photos to your own Plex server","description":"Set up Camera Upload (Beta) in Phlix: a free Docker helper next to Plex Media Server that receives your iPhone's photos over your home Wi-Fi. With a list of what the beta does and what it does not do.","datePublished":"2026-11-22","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"publisher":{"@type":"Organization","name":"Phlix","url":"https://phlixapp.com"},"mainEntityOfPage":"https://phlixapp.com/camera-upload/","image":"https://phlixapp.com/camera-upload/img/backed-up.jpg","about":{"@type":"SoftwareApplication","@id":"https://phlixapp.com/#app","name":"Phlix Photos","url":"https://phlixapp.com/","sameAs":"https://apps.apple.com/app/phlix-photos/id6796820208"},"mentions":{"@id":"https://phlixapp.com/camera-upload/#helper"}}
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://phlixapp.com/camera-upload/#helper","name":"Phlix Camera Upload helper","description":"The free server half of Camera Upload (Beta) in Phlix Photos: one Docker container next to Plex Media Server that receives the photos and videos of an iPhone or iPad over the home network and writes them into a folder of a Plex photo library.","applicationCategory":"UtilitiesApplication","operatingSystem":"Docker: Linux (amd64, arm64, armv7), or Docker Desktop on macOS and Windows","softwareVersion":"1.0.3","datePublished":"2026-11-22","dateModified":"2026-11-26","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://phlixapp.com/camera-upload/","downloadUrl":"https://github.com/jrl8085/phlix-camera-upload/releases","sameAs":["https://github.com/jrl8085/phlix-camera-upload"],"author":{"@type":"Person","@id":"https://phlixapp.com/#developer","name":"Jason Loomis"}}
@@ -46,7 +46,7 @@
     {"@type":"Question","name":"Does it delete photos from my iPhone?","acceptedAnswer":{"@type":"Answer","text":"No. Phlix copies your photos and videos to your server. It never deletes or changes anything in your Photo Library. Freeing space on the phone stays your decision."}},
     {"@type":"Question","name":"Does it work away from home, or over mobile data?","acceptedAnswer":{"@type":"Answer","text":"No, on purpose. Phlix uploads only while the phone is on your home Wi-Fi. Away from home it does not start uploads or look for your server, apart from rare cases that the privacy policy lists; even then, your photos go only to your own helper. Photos you take on a trip upload when you are back."}},
     {"@type":"Question","name":"Do I need Plex Pass?","acceptedAnswer":{"@type":"Answer","text":"No. The helper writes ordinary files into a folder of your Plex photo library, and that works with every Plex Media Server. The photos then show in your Plex photo library, and in Phlix."}},
-    {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"The helper for your server is free. In the app, the first 100 uploads are free, so you can see it work from end to end. Phlix Pro uploads the rest, and what you take from then on."}},
+    {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"The helper for your server is free. In the app, Camera Upload is free for your first 3 days, so you can see it work from end to end. After that it is part of Phlix Pro, a one-time purchase."}},
     {"@type":"Question","name":"Can the whole family use it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each iPhone and iPad pairs by itself and gets its own folder. The owner of the Plex server pairs without a code; everyone else types the helper's pairing code. If two phones hold the same photo, the server stores it once."}},
     {"@type":"Question","name":"How long does the first backup take?","acceptedAnswer":{"@type":"Answer","text":"With Phlix open on the Camera Upload screen and the phone on its charger, it runs as fast as your Wi-Fi allows. With Phlix closed, iOS gives it short bursts, mostly while the phone charges, so a large library takes a few days. Either way you can see the count rise in the app."}},
     {"@type":"Question","name":"Is this a sync? What if I delete a photo?","acceptedAnswer":{"@type":"Answer","text":"It is a one-way copy, from the phone to the server. Deleting a photo on the phone leaves the copy on the server, and nothing comes back to the phone. If you delete a file on the server and the photo is still on the phone, Phlix uploads it again."}},
@@ -271,7 +271,7 @@
     <article class="guide">
         <span class="category beta">Beta &middot; Setup guide</span>
         <h1>Camera Upload (Beta): back up your iPhone photos to your own Plex server</h1>
-        <p class="meta">Updated December 13, 2026 &middot; About 10 minutes to set up</p>
+        <p class="meta">Updated December 21, 2026 &middot; About 10 minutes to set up</p>
         <p class="docker-first" id="docker-first" style="margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(240,180,41,0.10);border-radius:0 8px 8px 0;line-height:1.6"><strong>Before you start: <a href="https://docs.docker.com/desktop/">install Docker Desktop</a></strong> (Mac and Windows). <a href="https://docs.docker.com/engine/install/">On Linux, install Docker Engine</a>. The installer checks for Docker but does not install it, so Docker has to be installed and running first.</p>
         <div class="quick" id="one-line">
             <p class="quick-title">Set up the helper in one line</p>
@@ -297,7 +297,7 @@
                     <li><strong>Only at home.</strong> Phlix uploads on your home Wi-Fi and nowhere else. Never over mobile data.</li>
                     <li><strong>Only to you.</strong> Photos go from your phone straight to your server, encrypted. None of them go to Phlix.</li>
                     <li><strong>Only copies.</strong> Nothing is ever deleted or changed on your phone.</li>
-                    <li><strong>Free to try.</strong> The helper is free, and so are the first 100 uploads. <a href="/#pricing">Phlix Pro</a> uploads the rest.</li>
+                    <li><strong>Free to try.</strong> The helper is free, and Camera Upload is free for your first 3 days with Phlix. After that it is part of <a href="/#pricing">Phlix Pro</a>.</li>
                 </ul>
             </div>
             <figure>
@@ -327,7 +327,7 @@
             <li><strong>Shows where you stand</strong>: a green dot and "Connected to" the helper's name when the connection is good; how many items are backed up out of how many, how many are still to back up, what is uploading now, what was backed up recently, and how many could not be backed up. It says <em>Everything is backed up</em> when it is, and sends a notification too if you switch on <em>Notify Me When Backed Up</em>.</li>
             <li><strong>Keeps a folder for each device</strong>, with a folder for each year and month. A file keeps its name and its date. The same photo from two devices is stored once. Nothing is ever overwritten. When your Plex account owns the server, Phlix asks Plex to scan once your photos have arrived, so they show up in Plex.</li>
             <li><strong>Needs one free helper</strong>: one Docker container, for Intel, AMD and Arm processors, with a read-only status page and a <code>doctor</code> command that checks the install and says how to fix what is wrong. It has no account and no cloud service.</li>
-            <li><strong>The first 100 uploads are free.</strong> <a href="/#pricing">Phlix Pro</a> uploads the rest.</li>
+            <li><strong>Free for your first 3 days.</strong> After that, Camera Upload is part of <a href="/#pricing">Phlix Pro</a>.</li>
         </ul>
 
         <h3 id="beta-limits">What it does not do</h3>
@@ -360,7 +360,7 @@
             <li><strong>Phlix 1.0.21 or later</strong> on an iPhone or iPad.</li>
             <li><strong>Your phone and your server on the same home network.</strong></li>
         </ul>
-        <p>The helper is free. In the app, the first 100 uploads are free, and <a href="/#pricing">Phlix Pro</a> uploads the rest.</p>
+        <p>The helper is free. In the app, Camera Upload is free for your first 3 days and part of <a href="/#pricing">Phlix Pro</a> after that.</p>
 
         </section>
         <section class="part" data-nav="#install">
@@ -897,7 +897,7 @@ Nothing needs fixing.</code></pre>
             <tr><th scope="row">The files arrive, and Plex has not scanned yet.</th><td>In Plex, switch on Settings &rsaquo; Library &rsaquo; Scan my library automatically. If the upload folder is on a network share, Plex may not notice new files by itself: also switch on Scan my library periodically (<a href="https://support.plex.tv/articles/200289526-library/">Plex: Library settings</a>). To scan now, open the photo library's menu and choose Scan Library Files.</td></tr>
             <tr><th scope="row">The files arrive, and the upload folder is not inside a folder of a Plex photo library.</th><td>In Plex, add the upload folder to your photo library: Edit Library, then Add folders. Or choose another upload folder, change the line in <code>docker-compose.yml</code>, and run <code>docker compose up -d</code>.</td></tr>
             <tr><th scope="row">The files arrive, and Plex runs in Docker without that folder.</th><td>Choose an upload folder inside a folder that the Plex container has.</td></tr>
-            <tr><th scope="row">No files arrive.</th><td>Open Phlix on your home Wi-Fi and look at Settings &rsaquo; Camera Upload. It says what it is waiting for. After the first 100 uploads, the rest need Phlix Pro.</td></tr>
+            <tr><th scope="row">No files arrive.</th><td>Open Phlix on your home Wi-Fi and look at Settings &rsaquo; Camera Upload. It says what it is waiting for. After your first 3 days, Camera Upload needs Phlix Pro.</td></tr>
             <tr><th scope="row">Files arrive only while Phlix is open.</th><td>Check that Background App Refresh is on for Phlix in the iPhone's Settings: if it is off, uploads wait until you open Phlix. Even with it on, iOS decides when a closed app may run: never the moment the phone joins your Wi-Fi, and mostly while the phone charges.</td></tr>
             <tr><th scope="row">The status page says "too little: uploads are paused".</th><td>Free some space on the disk, or lower <code>MIN_FREE_GB</code>. Backing up carries on by itself.</td></tr>
         </table>
@@ -1149,7 +1149,7 @@ docker restart phlix-camera-upload</code></pre></div>
         </details>
         <details>
             <summary>What does it cost?</summary>
-            <div class="inner"><p>The helper for your server is free. In the app, the first 100 uploads are free, so you can see it work from end to end. <a href="/#pricing">Phlix Pro</a> uploads the rest, and what you take from then on.</p></div>
+            <div class="inner"><p>The helper for your server is free. In the app, Camera Upload is free for your first 3 days, so you can see it work from end to end. After that it is part of <a href="/#pricing">Phlix Pro</a>, a one-time purchase.</p></div>
         </details>
         <details>
             <summary>Can the whole family use it?</summary>
