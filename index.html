@@ -63,9 +63,9 @@
       "url": "https://phlixapp.com/",
       "downloadUrl": "https://apps.apple.com/app/phlix-photos/id6796820208",
       "installUrl": "https://apps.apple.com/app/phlix-photos/id6796820208",
-      "softwareVersion": "1.0.23",
+      "softwareVersion": "1.0.31",
       "datePublished": "2026-08-19",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-30",
       "inLanguage": ["en", "de", "fr", "es", "it", "pt-BR", "nl", "sv", "da", "nb", "fi", "pl", "ja", "ko", "zh-Hans", "zh-Hant"],
       "offers": [
         {
@@ -73,21 +73,15 @@
           "price": "0",
           "priceCurrency": "USD",
           "name": "Free",
-          "description": "Browsing, the timeline and year scrubber, search, favorites, on-device slideshows, 25 saves to Photos, and the first 100 camera uploads (Camera Upload is a beta, from version 1.0.21)."
+          "description": "Browsing, the timeline and year scrubber, viewing photos and videos, search and favorites are free forever. Everything else is free for the first 3 days."
         },
         {
           "@type": "Offer",
-          "price": "19.99",
+          "price": "9.99",
           "priceCurrency": "USD",
+          "priceValidUntil": "2027-01-31",
           "name": "Pro Lifetime",
-          "description": "One-time purchase with Family Sharing. Unlimited saves to Photos, big-screen slideshows on your TV, and unlimited camera uploads (Camera Upload is a beta, from version 1.0.21)."
-        },
-        {
-          "@type": "Offer",
-          "price": "6.99",
-          "priceCurrency": "USD",
-          "name": "Pro Yearly",
-          "description": "Yearly subscription with the same Pro features. It renews each year until you cancel."
+          "description": "One-time purchase with Family Sharing and no subscription: $9.99 on sale through January 31, 2027, then $19.99. After the first 3 days, slideshows (on the device and on your TV), saves to Photos and Camera Upload (a beta, from version 1.0.21) are part of Phlix Pro."
         }
       ],
       "sameAs": ["https://apps.apple.com/app/phlix-photos/id6796820208"],
@@ -95,10 +89,10 @@
       "publisher": {"@id": "https://phlixapp.com/#developer"},
       "featureList": [
         "Camera Upload (Beta, from version 1.0.21): backs up the photos and videos on your iPhone or iPad to a folder of your Plex photo library, on your home Wi-Fi only, through a free helper that runs in Docker next to Plex Media Server",
-        "Save photos and videos to the Photos app (25 free, unlimited with Pro)",
+        "Save photos and videos to the Photos app (free for the first 3 days, then Pro)",
         "Save to Album: every save goes straight into the album you choose",
         "Folders that follow the folders on your server, and a date timeline with a year scrubber",
-        "Slideshows of a folder (with the folders inside it), a year or the whole library: 2, 4, 6 or 10 seconds a slide, shuffle and loop",
+        "Slideshows of a folder (with the folders inside it), a year or the whole library: 2, 4, 6 or 10 seconds a slide, shuffle and loop (free for the first 3 days, then Pro)",
         "Big-screen slideshows: with Screen Mirroring on, or over an HDMI adapter, the TV shows just the photos while your iPhone shows the controls (Pro)",
         "Built for big libraries: loads a page at a time instead of everything at once",
         "Search photo and video titles, tags and collections",
@@ -107,7 +101,7 @@
         "iPhone and iPad, with a sidebar of your libraries on iPad",
         "English and 15 more languages",
         "VoiceOver support",
-        "14-day free trial of Pro that never renews and never charges you"
+        "Everything is free for the first 3 days; Phlix Pro is a one-time purchase, with no subscription"
       ]
     }
     </script>
@@ -144,7 +138,7 @@
           "name": "How do I back up my iPhone photos to Plex?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Put them in a folder that one of your Plex photo libraries includes, and let Plex scan it. Camera Upload (Beta) in Phlix does that for you: install the free Phlix Camera Upload helper, one Docker container, on the machine that runs Plex Media Server, then turn it on in Phlix under Settings › Camera Upload. At home, on your Wi-Fi, it backs up new photos by itself. The first 100 uploads are free, and Phlix Pro uploads the rest. It needs Phlix 1.0.21 or later. The setup guide (https://phlixapp.com/camera-upload/) has every step."
+            "text": "Put them in a folder that one of your Plex photo libraries includes, and let Plex scan it. Camera Upload (Beta) in Phlix does that for you: install the free Phlix Camera Upload helper, one Docker container, on the machine that runs Plex Media Server, then turn it on in Phlix under Settings › Camera Upload. At home, on your Wi-Fi, it backs up new photos by itself. It is free for your first 3 days and part of Phlix Pro after that. It needs Phlix 1.0.21 or later. The setup guide (https://phlixapp.com/camera-upload/) has every step."
           }
         },
         {
@@ -168,7 +162,7 @@
           "name": "How much does Phlix cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Phlix is free to download. Browsing, the timeline, search, favorites and on-device slideshows are free forever, with 25 saves to Photos and, from version 1.0.21, the first 100 camera uploads. Phlix Pro removes those limits and adds big-screen slideshows on your TV: $19.99 once, with Family Sharing, or $6.99 a year. You can try Pro free for 14 days; the trial never renews and never charges you."
+            "text": "Phlix is free to download, and browsing and viewing your library are free forever. Everything is free for your first 3 days; after that, slideshows, saving to Photos and Camera Upload are part of Phlix Pro: $9.99 once, on sale through January 31, 2027, and $19.99 after that, with Family Sharing and no subscription."
           }
         },
         {
@@ -264,15 +258,15 @@
           "name": "Does the lifetime purchase include Family Sharing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The $19.99 Pro Lifetime purchase is Family Shareable through Apple Family Sharing. Buy once and your whole family can use Pro on their devices."
+            "text": "Yes. The Pro Lifetime purchase ($9.99 on sale through January 31, 2027, then $19.99) is Family Shareable through Apple Family Sharing. Buy once and your whole family can use Pro on their devices."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens after the 14-day trial?",
+          "name": "What happens after the 3 free days?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "After 14 days, Phlix returns to the free tier: saves beyond your 25 free ones, camera uploads beyond your 100 free ones and big-screen slideshows need Pro again. You keep full access to browsing, the timeline, search, favorites and on-device slideshows. Nothing is deleted and nothing is charged. You can upgrade to Pro anytime."
+            "text": "After your first 3 days, slideshows, saving to Photos and Camera Upload need Phlix Pro. You keep full access to browsing, the timeline, viewing, search and favorites. Nothing is deleted and nothing is charged. You can buy Pro at any time. A 14-day trial or a yearly plan started before version 1.0.27 keeps working."
           }
         },
         {
@@ -527,9 +521,9 @@
         /* ─── Pricing ─── */
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 24px;
-            max-width: 900px;
+            max-width: 600px;
             margin: 0 auto;
         }
         .price-card {
@@ -843,12 +837,12 @@
         <!-- ─── Hero ─── -->
         <section class="hero" id="hero">
             <div class="wrap">
-                <span class="kicker">New in Phlix 1.0.21 &middot; Beta</span>
+                <span class="kicker">New: Camera Upload &middot; Beta</span>
                 <h1>Back up your iPhone photos <span class="grad-text">to your Plex&nbsp;server</span></h1>
                 <p class="subtitle">Camera Upload (Beta) in Phlix backs up the photos and videos on your <strong>iPhone or iPad</strong> to your <strong>Plex photo library</strong>, at home, on your own Wi-Fi. No cloud in between, and nothing is deleted from your phone.</p>
                 <p class="lead-2"><strong>And the other way round:</strong> Phlix downloads the photos and videos on your Plex server straight to your iPhone, into the Photos app or an album you choose. Plus a date timeline for your whole library, and slideshows on your TV. Phlix is an independent app that works with Plex Media Server.</p>
                 <a href="https://apps.apple.com/app/phlix-photos/id6796820208?ppid=ac65ec1b-2558-4773-9352-ad5f5355c4b8&pt=128663970&ct=site-home&mt=8" class="cta-btn">Download Free on the App Store</a>
-                <p class="cta-sub">Camera Upload needs Phlix 1.0.21 or later.<br>Free to browse forever. Pro from $6.99/yr. Try Pro free for 14 days, no subscription required.</p>
+                <p class="cta-sub">Camera Upload needs Phlix 1.0.21 or later.<br>Free to browse forever, and everything is free for your first 3 days. Phlix Pro: $9.99 once, on sale through January 31, 2027, then $19.99. No subscription.</p>
                 <p class="hero-links"><a href="#one-line-setup">Set up in one line</a> <a href="#camera-upload">How Camera Upload works</a> <a href="/camera-upload/">Setup guide</a> <a href="/plex-camera-upload/">What happened to Plex's Camera Upload?</a></p>
             </div>
         </section>
@@ -914,7 +908,7 @@
                     <li><strong>Only at home.</strong> Phlix uploads on your home Wi-Fi and nowhere else. Never over mobile data.</li>
                     <li><strong>Only to you.</strong> Photos go from your phone straight to your server, encrypted. None of them go to Phlix.</li>
                     <li><strong>Only copies.</strong> Nothing is ever deleted or changed on your phone. It is a one-way copy, not a sync.</li>
-                    <li><strong>Free to try.</strong> The helper is free, and its source code is public. The first 100 uploads are free, and Phlix Pro uploads the rest.</li>
+                    <li><strong>Free to try.</strong> The helper is free, and its source code is public. Camera Upload is free for your first 3 days with Phlix. After that it is part of Phlix Pro.</li>
                     <li><strong>Checked against your server.</strong> Phlix asks the helper which photos are really in your upload folder, so the count on screen follows what is really there. If a file is deleted on the server, Phlix sends that photo again.</li>
                 </ul>
                 <div class="cu-more">
@@ -950,8 +944,8 @@
                 <div class="dl-grid">
                     <div class="feature-card">
                         <h3>Save to Photos</h3>
-                        <span class="accent grad-text">25 free, unlimited with Pro.</span>
-                        <p>Open a photo or video and tap &bull;&bull;&bull; to save it. You get the original file when your server sends it. When it cannot, you get a copy your server has converted, which may be smaller. The app shows how many free saves you have left.</p>
+                        <span class="accent grad-text">Free for your first 3 days, then Phlix Pro.</span>
+                        <p>Open a photo or video and tap &bull;&bull;&bull; to save it. You get the original file when your server sends it. When it cannot, you get a copy your server has converted, which may be smaller.</p>
                         <a class="card-link" href="/features/save-to-photos/">How Save to Photos works &rarr;</a>
                     </div>
                     <div class="feature-card">
@@ -1056,7 +1050,7 @@
                         </tr>
                         <tr>
                             <td>Saves to the Photos app, or into an album</td>
-                            <td class="yes">25 free, unlimited Pro</td>
+                            <td class="yes">Free for 3 days, then Pro</td>
                             <td class="no">Not listed</td>
                         </tr>
                         <tr>
@@ -1114,7 +1108,7 @@
         <section class="section" id="pricing">
             <div class="wrap">
                 <h2 class="section-title">Simple, honest pricing</h2>
-                <p class="section-sub">Browse your entire library free, forever. Pro unlocks power features when you're ready.</p>
+                <p class="section-sub">Browse your entire library free, forever. Everything is free for your first 3 days. After that, slideshows, saving to Photos and Camera Upload are part of Phlix Pro.</p>
                 <div class="pricing-grid">
                     <div class="price-card">
                         <div class="tier">Free</div>
@@ -1124,51 +1118,36 @@
                             <li>Full library browsing</li>
                             <li>Chronological timeline</li>
                             <li>Year scrubber</li>
+                            <li>Viewing photos and videos</li>
                             <li>Search &amp; favorites</li>
-                            <li>On-device slideshow</li>
-                            <li>25 saves to Photos</li>
-                            <li>First 100 camera uploads (Beta, from 1.0.21)</li>
+                            <li>Everything else, free for your first 3 days</li>
                         </ul>
                         <a href="https://apps.apple.com/app/phlix-photos/id6796820208?pt=128663970&ct=site-home&mt=8" class="card-cta secondary">Download Free</a>
                     </div>
                     <div class="price-card featured">
                         <div class="badge">Pay Once</div>
                         <div class="tier">Pro Lifetime</div>
-                        <div class="price grad-text">$19.99</div>
-                        <div class="period">One-time purchase</div>
+                        <div class="price grad-text">$9.99</div>
+                        <div class="period">One-time purchase. On sale through January 31, 2027, then $19.99</div>
                         <ul>
                             <li>Everything in Free</li>
-                            <li>Unlimited saves to Photos</li>
-                            <li>Big-screen slideshows on your TV</li>
-                            <li>Unlimited camera uploads (Beta, from 1.0.21)</li>
+                            <li>Slideshows, on your device and on your TV</li>
+                            <li>Saves to Photos, or into an album</li>
+                            <li>Camera Upload (Beta, from 1.0.21)</li>
                             <li>Family Sharing included</li>
                             <li>All future Pro features</li>
                             <li>Pay once, own it forever</li>
                         </ul>
                         <a href="https://apps.apple.com/app/phlix-photos/id6796820208?pt=128663970&ct=site-home&mt=8" class="card-cta primary">Get Pro Lifetime</a>
                     </div>
-                    <div class="price-card">
-                        <div class="tier">Pro Yearly</div>
-                        <div class="price">$6.99</div>
-                        <div class="period">Per year</div>
-                        <ul>
-                            <li>Everything in Free</li>
-                            <li>Unlimited saves to Photos</li>
-                            <li>Big-screen slideshows on your TV</li>
-                            <li>Unlimited camera uploads (Beta, from 1.0.21)</li>
-                            <li>All future Pro features</li>
-                            <li>Cancel anytime</li>
-                        </ul>
-                        <a href="https://apps.apple.com/app/phlix-photos/id6796820208?pt=128663970&ct=site-home&mt=8" class="card-cta secondary">Subscribe Yearly</a>
-                    </div>
                 </div>
                 <div class="trial-callout">
-                    <strong>Try Pro free for 14 days</strong>
-                    <p>No subscription. No credit card. Full Pro access for two weeks. If you love it, keep it. If not, the free tier is yours forever.</p>
+                    <strong>Everything is free for your first 3 days</strong>
+                    <p>No subscription. No credit card. Your 3 days start when you first open Phlix. After that, browsing, the timeline and viewing stay free forever, and Phlix Pro is there if you want slideshows, saves and Camera Upload.</p>
                 </div>
                 <div class="trial-callout">
                     <strong>Camera Upload (Beta)</strong>
-                    <p>From version 1.0.21, Phlix can back up the photos and videos on your iPhone or iPad to your own server, on your home Wi-Fi only. It needs a free helper on the machine that runs Plex Media Server. The first 100 uploads are free, and Pro uploads the rest. <a href="/camera-upload/#beta">What the beta does, and how to set it up</a>.</p>
+                    <p>From version 1.0.21, Phlix can back up the photos and videos on your iPhone or iPad to your own server, on your home Wi-Fi only. It needs a free helper on the machine that runs Plex Media Server. It is free for your first 3 days and part of Phlix Pro after that. <a href="/camera-upload/#beta">What the beta does, and how to set it up</a>.</p>
                 </div>
             </div>
         </section>
@@ -1188,7 +1167,7 @@
                     </details>
                     <details>
                         <summary>How do I back up my iPhone photos to Plex?</summary>
-                        <p>Put them in a folder that one of your Plex photo libraries includes, and let Plex scan it. Camera Upload (Beta) in Phlix does that for you: install the free Phlix Camera Upload helper, one Docker container, on the machine that runs Plex Media Server, then turn it on in Phlix under Settings &rsaquo; Camera Upload. At home, on your Wi-Fi, it backs up new photos by itself. The first 100 uploads are free, and Phlix Pro uploads the rest. It needs Phlix 1.0.21 or later. <a href="/camera-upload/">The setup guide</a> has every step.</p>
+                        <p>Put them in a folder that one of your Plex photo libraries includes, and let Plex scan it. Camera Upload (Beta) in Phlix does that for you: install the free Phlix Camera Upload helper, one Docker container, on the machine that runs Plex Media Server, then turn it on in Phlix under Settings &rsaquo; Camera Upload. At home, on your Wi-Fi, it backs up new photos by itself. It is free for your first 3 days and part of Phlix Pro after that. It needs Phlix 1.0.21 or later. <a href="/camera-upload/">The setup guide</a> has every step.</p>
                     </details>
                     <details>
                         <summary>Is there an alternative to the Plex Photos app?</summary>
@@ -1200,7 +1179,7 @@
                     </details>
                     <details>
                         <summary>How much does Phlix cost?</summary>
-                        <p>Phlix is free to download. Browsing, the timeline, search, favorites and on-device slideshows are free forever, with 25 saves to Photos and, from version 1.0.21, the first 100 camera uploads. Phlix Pro removes those limits and adds big-screen slideshows on your TV: $19.99 once, with Family Sharing, or $6.99 a year. You can try Pro free for 14 days; the trial never renews and never charges you.</p>
+                        <p>Phlix is free to download, and browsing and viewing your library are free forever. Everything is free for your first 3 days; after that, slideshows, saving to Photos and Camera Upload are part of Phlix Pro: $9.99 once, on sale through January 31, 2027, and $19.99 after that, with Family Sharing and no subscription.</p>
                     </details>
                     <details>
                         <summary>Can I save photos from Plex into an album on my iPhone?</summary>
@@ -1248,11 +1227,11 @@
                     </details>
                     <details>
                         <summary>Does the lifetime purchase include Family Sharing?</summary>
-                        <p>Yes. The $19.99 Pro Lifetime purchase is Family Shareable through Apple Family Sharing. Buy once and your whole family can use Pro on their devices.</p>
+                        <p>Yes. The Pro Lifetime purchase ($9.99 on sale through January 31, 2027, then $19.99) is Family Shareable through Apple Family Sharing. Buy once and your whole family can use Pro on their devices.</p>
                     </details>
                     <details>
-                        <summary>What happens after the 14-day trial?</summary>
-                        <p>After 14 days, Phlix returns to the free tier: saves beyond your 25 free ones, camera uploads beyond your 100 free ones and big-screen slideshows need Pro again. You keep full access to browsing, the timeline, search, favorites and on-device slideshows. Nothing is deleted and nothing is charged. You can upgrade to Pro anytime.</p>
+                        <summary>What happens after the 3 free days?</summary>
+                        <p>After your first 3 days, slideshows, saving to Photos and Camera Upload need Phlix Pro. You keep full access to browsing, the timeline, viewing, search and favorites. Nothing is deleted and nothing is charged. You can buy Pro at any time. A 14-day trial or a yearly plan started before version 1.0.27 keeps working.</p>
                     </details>
                     <details>
                         <summary>Is Phlix made by Plex?</summary>

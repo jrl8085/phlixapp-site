@@ -341,7 +341,7 @@ Give the owner this message. Fill in the four values.
 >
 > Other people in your home, with their own Plex account, need the pairing code. Ask me for it, or run: docker exec phlix-camera-upload python -m phlix_upload code
 >
-> Phlix uploads only on your home Wi-Fi: the network the phone is on when it pairs. The first 100 uploads are free. Phlix Pro uploads the rest. The helper never deletes a file, and removing the helper does not delete your photos.
+> Phlix uploads only on your home Wi-Fi: the network the phone is on when it pairs. Camera Upload is free for your first 3 days with Phlix. After that it is part of Phlix Pro. The helper never deletes a file, and removing the helper does not delete your photos.
 >
 > Camera Upload is a beta, and the app marks it Beta. Keep your own backup of anything you cannot replace. What the beta does and does not do: https://phlixapp.com/camera-upload/#beta
 >
